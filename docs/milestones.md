@@ -108,13 +108,13 @@
 
 ## Status
 
-| Milestone                          | Status      | Tag     | Notes        |
-| ---------------------------------- | ----------- | ------- | ------------ |
-| M0 Walking skeleton                | Not started | m0-done |              |
-| M1 Leek Duck to a plain list       | Not started | m1-done |              |
-| M2 Month calendar                  | Not started | m2-done |              |
-| M3 Filters                         | Not started | m3-done |              |
-| M4 Day detail                      | Not started | m4-done |              |
-| M5 Refresh and reliability (local) | Not started | m5-done | MVP complete |
-| M6 Hosted refresh                  | Not started | m6-done |              |
-| M7 Second source and merging       | Not started | m7-done |              |
+| Milestone                          | Status      | Tag     | Notes                                                                |
+| ---------------------------------- | ----------- | ------- | -------------------------------------------------------------------- |
+| M0 Walking skeleton                | Complete    | m0-done | Deployed via GitHub Pages Actions; workflow explicitly enables Pages |
+| M1 Leek Duck to a plain list       | Not started | m1-done |                                                                      |
+| M2 Month calendar                  | Not started | m2-done |                                                                      |
+| M3 Filters                         | Not started | m3-done |                                                                      |
+| M4 Day detail                      | Not started | m4-done |                                                                      |
+| M5 Refresh and reliability (local) | Not started | m5-done | MVP complete                                                         |
+| M6 Hosted refresh                  | Not started | m6-done |                                                                      |
+| M7 Second source and merging       | Not started | m7-done |                                                                      |

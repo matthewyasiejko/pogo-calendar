@@ -46,7 +46,7 @@ A personal Pokémon GO calendar. A daily data job pulls events and raid bosses f
 
 ## Current state
 
-- Last completed milestone: none
-- Next milestone: M0 (prompts/00-skeleton.md)
+- Last completed milestone: M0 Walking skeleton
+- Next milestone: M1 (prompts/01-leekduck-list.md)
 - Known issues: none
 - Open question: how to extract data from Leek Duck (decided in M1)

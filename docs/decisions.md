@@ -23,3 +23,4 @@ One line per decision, with the reason and date.
 - 2026-12-26: Hosted refresh (M6) comes before the second source (M7). Reason: phone access is the end goal.
 - 2026-12-26: Hosted manual refresh is the GitHub "run workflow" trigger. Reason: simplest option with no server.
 - 2026-12-26: Prettier for formatting and `tsc --noEmit` for type checking, set up in M0. Reason: lightweight hygiene that also helps AI coding agents.
+- 2026-12-27: The M0 deployment workflow explicitly enables Pages with `actions/configure-pages@v5`. Reason: GitHub Pages may not be readable by the configure action immediately after repository setup; explicit enablement made the deployment reliable.
