@@ -28,3 +28,4 @@ One line per decision, with the reason and date.
 - 2026-12-27: M1 uses `@js-temporal/polyfill` rather than relying on a built-in Node Temporal implementation. Reason: provide consistent date/time behavior across the supported local and CI runtimes.
 - 2026-12-27: M2 uses a fixed six-week plain CSS-grid month view and a separate day-expansion module. Reason: it provides stable calendar geometry and testable fixed/local date behavior without a calendar library.
 - 2026-12-27: M2 crowded cells scroll internally, with day-detail and "+N more" behavior deferred to M4. Reason: keep M2 limited to grid/month behavior while avoiding an incomplete or premature detail-panel implementation.
+- 2026-12-27: M3 keeps filter state and item filtering in a separate `web/src/filters.ts` module, while controls are derived from types present in loaded data. Reason: filter behavior can be tested independently and the UI stays consistent with the available data.

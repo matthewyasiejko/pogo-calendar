@@ -45,6 +45,7 @@ flowchart LR
 - **Local server:** serves the page and data and exposes a Refresh endpoint (FR-7).
 - **Calendar page:** month grid, type filters, source links, and the day panel.
 - **M2 calendar module:** `web/src/calendar.ts` converts fixed items to US Eastern dates, keeps local items as written, and expands items into per-day entries. `web/src/main.ts` renders a fixed six-week CSS-grid month view; crowded cells scroll internally in M2, with day detail and "+N more" deferred.
+- **M3 filters module:** `web/src/filters.ts` derives available item types, manages enabled types, toggles/reset state, and filters items independently of the UI. `web/src/main.ts` derives controls from types present in the loaded data and reapplies the enabled types to the whole month grid.
 
 ## Data model (normalized item)
 

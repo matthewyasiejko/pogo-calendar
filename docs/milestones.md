@@ -59,6 +59,7 @@
   3. Reset restores everything, and the controls are usable with a thumb on a phone.
   4. Deploy check: filters work on the hosted page.
 - Commit point: tag `m3-done`
+- M3 deviations/completion: filter controls are built from the item types present in `data/events.json`, all types are enabled initially, reset restores all available types, and filtering is applied to every rendered day. Filter state and filtering logic live in a separate tested module. Automated tests and type checking pass; phone-width and hosted-page checks are left to the manual close/hosted verification. M3 is complete and tagged `m3-done`.
 
 ## M4: Day detail
 
@@ -117,7 +118,7 @@
 | M0 Walking skeleton                | Complete    | m0-done | Deployed via GitHub Pages Actions; workflow explicitly enables Pages  |
 | M1 Leek Duck to a plain list       | Complete    | m1-done | Dated Leek Duck list, raid bosses, refresh, fixtures, and hosted data |
 | M2 Month calendar                  | Complete    | m2-done | Visual month grid, month switch, day expansion, and responsive layout |
-| M3 Filters                         | Not started | m3-done |                                                                       |
+| M3 Filters                         | Complete    | m3-done | Type filters, reset, derived controls, and whole-grid filtering       |
 | M4 Day detail                      | Not started | m4-done |                                                                       |
 | M5 Refresh and reliability (local) | Not started | m5-done | MVP complete                                                          |
 | M6 Hosted refresh                  | Not started | m6-done |                                                                       |

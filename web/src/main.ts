@@ -2,6 +2,12 @@ import { Temporal } from "@js-temporal/polyfill";
 import "./style.css";
 import type { CalendarItem } from "../../src/normalize";
 import { easternToday, expandItemToDays } from "./calendar";
+import {
+  allTypesEnabled,
+  availableTypes,
+  filterItems,
+  toggleType,
+} from "./filters";
 
 const app = document.querySelector<HTMLDivElement>("#app");
 
@@ -30,6 +36,7 @@ function renderMonth(
   items: CalendarItem[],
   month: Temporal.PlainYearMonth,
   today: Temporal.PlainDate,
+  activeTypes: Set<CalendarItem["type"]>,
 ): void {
   appRoot.replaceChildren();
 
@@ -56,11 +63,41 @@ function renderMonth(
       "active",
       target.year === month.year && target.month === month.month,
     );
-    button.addEventListener("click", () => renderMonth(items, target, today));
+    button.addEventListener("click", () =>
+      renderMonth(items, target, today, activeTypes),
+    );
     controls.append(button);
   }
 
   header.append(title, controls);
+
+  const filters = createElement("section", "type-filters");
+  const filterTitle = createElement("h2");
+  filterTitle.textContent = "Item types";
+  const filterControls = createElement("div", "filter-controls");
+
+  for (const type of availableTypes(items)) {
+    const label = createElement("label", "filter-control");
+    const checkbox = createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = activeTypes.has(type);
+    const labelText = createElement("span");
+    labelText.textContent = type;
+    checkbox.addEventListener("change", () => {
+      const next = toggleType(activeTypes, type, checkbox.checked);
+      renderMonth(items, month, today, next);
+    });
+    label.append(checkbox, labelText);
+    filterControls.append(label);
+  }
+
+  const reset = createElement("button", "filter-reset");
+  reset.type = "button";
+  reset.textContent = "Reset";
+  reset.addEventListener("click", () =>
+    renderMonth(items, month, today, allTypesEnabled(availableTypes(items))),
+  );
+  filters.append(filterTitle, filterControls, reset);
 
   const grid = createElement("section", "month-grid");
   for (const weekday of weekdays) {
@@ -72,7 +109,7 @@ function renderMonth(
   const monthStart = month.toPlainDate({ day: 1 });
   const gridStart = monthStart.subtract({ days: monthStart.dayOfWeek % 7 });
   const expanded = new Map<string, CalendarItem[]>();
-  for (const item of items) {
+  for (const item of filterItems(items, activeTypes)) {
     for (const day of expandItemToDays(item)) {
       const dayItems = expanded.get(day) ?? [];
       dayItems.push(item);
@@ -117,7 +154,7 @@ function renderMonth(
     grid.append(cell);
   }
 
-  shell.append(header, grid);
+  shell.append(header, filters, grid);
   appRoot.append(shell);
 }
 
@@ -130,7 +167,12 @@ async function load(): Promise<void> {
   }
   const items = (await response.json()) as CalendarItem[];
   const today = easternToday();
-  renderMonth(items, today.with({ day: 1 }).toPlainYearMonth(), today);
+  renderMonth(
+    items,
+    today.with({ day: 1 }).toPlainYearMonth(),
+    today,
+    allTypesEnabled(availableTypes(items)),
+  );
 }
 
 load().catch((error: unknown) => {

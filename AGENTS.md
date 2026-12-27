@@ -47,7 +47,7 @@ A personal Pokémon GO calendar. A daily data job pulls events and raid bosses f
 
 ## Current state
 
-- Last completed milestone: M2 Month calendar
-- Next milestone: M3 (prompts/03-filters.md)
+- Last completed milestone: M3 Filters
+- Next milestone: M4 (prompts/04-day-detail.md)
 - Known issues: Leek Duck Terms of Use/acceptable-use page was not discoverable; robots.txt has only sitemap declarations. Safari and Firefox M2 layout checks could not be performed in this environment.
-- Open question: none for M2
+- Open question: none for M3
