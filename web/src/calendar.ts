@@ -1,0 +1,38 @@
+import { Temporal } from "@js-temporal/polyfill";
+import type { CalendarItem } from "../../src/normalize";
+
+export const EASTERN = "America/New_York";
+
+export function easternToday(
+  now: Temporal.ZonedDateTime = Temporal.Now.zonedDateTimeISO(EASTERN),
+): Temporal.PlainDate {
+  return now.toPlainDate();
+}
+
+function plainDateTime(value: string): Temporal.PlainDateTime {
+  return Temporal.PlainDateTime.from(
+    value.replace(/(?:Z|[+-]\d\d:\d\d)$/u, ""),
+  );
+}
+
+export function itemDate(
+  item: CalendarItem,
+  value: string,
+): Temporal.PlainDate {
+  if (item.timeKind === "local") return plainDateTime(value).toPlainDate();
+  return Temporal.Instant.from(value).toZonedDateTimeISO(EASTERN).toPlainDate();
+}
+
+export function expandItemToDays(item: CalendarItem): string[] {
+  let start = itemDate(item, item.start);
+  const end = itemDate(item, item.end);
+
+  if (Temporal.PlainDate.compare(start, end) > 0) return [];
+
+  const days: string[] = [];
+  while (Temporal.PlainDate.compare(start, end) <= 0) {
+    days.push(start.toString());
+    start = start.add({ days: 1 });
+  }
+  return days;
+}

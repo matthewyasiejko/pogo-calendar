@@ -44,6 +44,7 @@ flowchart LR
 - **Refresh script:** runs sources, writes `events.json` and `status.json`. If a source fails, its previous items are kept and the failure is recorded (NFR-3, NFR-10).
 - **Local server:** serves the page and data and exposes a Refresh endpoint (FR-7).
 - **Calendar page:** month grid, type filters, source links, and the day panel.
+- **M2 calendar module:** `web/src/calendar.ts` converts fixed items to US Eastern dates, keeps local items as written, and expands items into per-day entries. `web/src/main.ts` renders a fixed six-week CSS-grid month view; crowded cells scroll internally in M2, with day detail and "+N more" deferred.
 
 ## Data model (normalized item)
 

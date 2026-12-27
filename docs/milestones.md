@@ -46,6 +46,8 @@
   5. Deploy check: hosted page shows the grid.
 - Commit point: tag `m2-done`
 
+- M2 deviations/completion: the calendar is a fixed six-week, plain CSS-grid view for the selected month, with items expanded by a separate tested module; fixed items use Eastern dates and local items use written dates. Past and outside-month days remain visible. Crowded cells scroll internally because day detail and "+N more" behavior are deferred to M4. Automated tests and type checking pass, and the 375px Chromium layout has no horizontal scrolling; Safari and Firefox could not be checked in this environment.
+
 ## M3: Filters
 
 - Goal: show only the item types you care about.
@@ -114,7 +116,7 @@
 | ---------------------------------- | ----------- | ------- | --------------------------------------------------------------------- |
 | M0 Walking skeleton                | Complete    | m0-done | Deployed via GitHub Pages Actions; workflow explicitly enables Pages  |
 | M1 Leek Duck to a plain list       | Complete    | m1-done | Dated Leek Duck list, raid bosses, refresh, fixtures, and hosted data |
-| M2 Month calendar                  | Not started | m2-done |                                                                       |
+| M2 Month calendar                  | Complete    | m2-done | Visual month grid, month switch, day expansion, and responsive layout |
 | M3 Filters                         | Not started | m3-done |                                                                       |
 | M4 Day detail                      | Not started | m4-done |                                                                       |
 | M5 Refresh and reliability (local) | Not started | m5-done | MVP complete                                                          |
