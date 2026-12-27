@@ -27,6 +27,8 @@ jobs:
       - run: npm test
       - run: npm run typecheck
       - run: npm run build
+      - name: Copy calendar data
+        run: cp data/events.json data/status.json dist/
       - uses: actions/configure-pages@v5
         with:
           enablement: true

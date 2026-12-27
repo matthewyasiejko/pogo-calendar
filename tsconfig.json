@@ -11,7 +11,7 @@
     "isolatedModules": true,
     "noEmit": true,
     "strict": true,
-    "types": ["node", "vitest/globals"]
+    "types": ["node", "vitest/globals", "vite/client"]
   },
-  "include": ["vite.config.ts", "web/src"]
+  "include": ["vite.config.ts", "web/src", "src", "test"]
 }

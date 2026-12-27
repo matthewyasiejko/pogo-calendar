@@ -24,3 +24,5 @@ One line per decision, with the reason and date.
 - 2026-12-26: Hosted manual refresh is the GitHub "run workflow" trigger. Reason: simplest option with no server.
 - 2026-12-26: Prettier for formatting and `tsc --noEmit` for type checking, set up in M0. Reason: lightweight hygiene that also helps AI coding agents.
 - 2026-12-27: The M0 deployment workflow explicitly enables Pages with `actions/configure-pages@v5`. Reason: GitHub Pages may not be readable by the configure action immediately after repository setup; explicit enablement made the deployment reliable.
+- 2026-12-27: M1 uses Cheerio to parse Leek Duck's events listing and raid-bosses page, with saved fixtures and structured event schedule JSON inspected for extraction. Reason: the listing and raid-boss pages are accessible and provide the needed titles, dates/types/links, while a separate detail fetch for every card is avoided.
+- 2026-12-27: M1 uses `@js-temporal/polyfill` rather than relying on a built-in Node Temporal implementation. Reason: provide consistent date/time behavior across the supported local and CI runtimes.

@@ -8,13 +8,19 @@
     "build": "vite build",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
+    "refresh": "tsx src/refresh.ts",
     "format": "prettier --write ."
   },
   "devDependencies": {
     "@types/node": "^24.10.1",
     "prettier": "^3.7.4",
+    "tsx": "^4.23.16",
     "typescript": "^5.9.3",
     "vite": "^7.2.4",
     "vitest": "^4.0.15"
+  },
+  "dependencies": {
+    "@js-temporal/polyfill": "^0.5.1",
+    "cheerio": "^1.2.0"
   }
 }

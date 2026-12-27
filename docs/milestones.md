@@ -31,6 +31,8 @@
   4. Deploy check: push, wait for the deploy, and see the same list on the hosted page.
 - Commit point: tag `m1-done`
 
+- M1 deviations/completion: Leek Duck's robots.txt contains sitemap declarations and no allow/disallow directives; no Terms of Use or acceptable-use page was discoverable, only a privacy policy was found. The event listing and raid-boss pages are parsed directly, with Cheerio and saved fixtures; event detail schedule JSON was inspected and represented in fixtures. A Temporal polyfill is used for consistent date handling. The refresh also emits raid-boss items and their `/raid-bosses/` source link. Human spot checks passed.
+
 ## M2: Month calendar
 
 - Goal: a visual month grid for the current and next month.
@@ -108,13 +110,13 @@
 
 ## Status
 
-| Milestone                          | Status      | Tag     | Notes                                                                |
-| ---------------------------------- | ----------- | ------- | -------------------------------------------------------------------- |
-| M0 Walking skeleton                | Complete    | m0-done | Deployed via GitHub Pages Actions; workflow explicitly enables Pages |
-| M1 Leek Duck to a plain list       | Not started | m1-done |                                                                      |
-| M2 Month calendar                  | Not started | m2-done |                                                                      |
-| M3 Filters                         | Not started | m3-done |                                                                      |
-| M4 Day detail                      | Not started | m4-done |                                                                      |
-| M5 Refresh and reliability (local) | Not started | m5-done | MVP complete                                                         |
-| M6 Hosted refresh                  | Not started | m6-done |                                                                      |
-| M7 Second source and merging       | Not started | m7-done |                                                                      |
+| Milestone                          | Status      | Tag     | Notes                                                                 |
+| ---------------------------------- | ----------- | ------- | --------------------------------------------------------------------- |
+| M0 Walking skeleton                | Complete    | m0-done | Deployed via GitHub Pages Actions; workflow explicitly enables Pages  |
+| M1 Leek Duck to a plain list       | Complete    | m1-done | Dated Leek Duck list, raid bosses, refresh, fixtures, and hosted data |
+| M2 Month calendar                  | Not started | m2-done |                                                                       |
+| M3 Filters                         | Not started | m3-done |                                                                       |
+| M4 Day detail                      | Not started | m4-done |                                                                       |
+| M5 Refresh and reliability (local) | Not started | m5-done | MVP complete                                                          |
+| M6 Hosted refresh                  | Not started | m6-done |                                                                       |
+| M7 Second source and merging       | Not started | m7-done |                                                                       |

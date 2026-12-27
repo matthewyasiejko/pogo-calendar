@@ -13,6 +13,7 @@ A personal Pokémon GO calendar. A daily data job pulls events and raid bosses f
 - Install: `npm install`
 - Run page (dev): `npm run dev`
 - Refresh data (from M1): `npm run refresh`
+- Force a same-day refresh/cache bypass: `FORCE_REFRESH=1 npm run refresh`
 - Run everything locally (from M5): `npm start`
 - Test: `npm test`
 - Type check: `npm run typecheck` Format: `npm run format`
@@ -46,7 +47,7 @@ A personal Pokémon GO calendar. A daily data job pulls events and raid bosses f
 
 ## Current state
 
-- Last completed milestone: M0 Walking skeleton
-- Next milestone: M1 (prompts/01-leekduck-list.md)
-- Known issues: none
-- Open question: how to extract data from Leek Duck (decided in M1)
+- Last completed milestone: M1 Leek Duck to a plain list
+- Next milestone: M2 (prompts/02-month-calendar.md)
+- Known issues: Leek Duck Terms of Use/acceptable-use page was not discoverable; robots.txt has only sitemap declarations.
+- Open question: none for M1

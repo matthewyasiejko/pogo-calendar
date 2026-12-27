@@ -8,10 +8,10 @@ A scheduled **data job** fetches and normalizes each source and writes `data/eve
 
 - Runtime: Node.js 26 LTS, TypeScript (strict)
 - Calendar page: Vite + TypeScript, plain CSS grid, no calendar library
-- Fetch and parse: Node's built-in `fetch` plus an HTML parsing library (likely cheerio); exact method confirmed when inspecting Leek Duck's pages in M1
+- Fetch and parse: Node's built-in `fetch` plus Cheerio; Leek Duck event cards and raid-boss pages are parsed in M1
 - Tests: Vitest, run against saved sample pages in `test/fixtures/`
 - Formatting and checks: Prettier, `tsc --noEmit`
-- Dates: Temporal API (built into Node 26) for time zone handling
+- Dates: `@js-temporal/polyfill` for consistent Temporal date/time handling
 - Local server: a minimal Node HTTP server (no framework unless needed)
 - Local scheduling: macOS launchd, plus refresh-on-startup if data is over 24 hours old
 - Hosting: GitHub Pages from a public repo, deployed by GitHub Actions; daily refresh by a scheduled GitHub Actions workflow (M6)
