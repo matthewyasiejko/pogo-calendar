@@ -1,0 +1,25 @@
+# Decisions log
+
+One line per decision, with the reason and date.
+
+- 2026-12-16: Working name `pogo-calendar`, size Medium. Reason: a few moving parts (sources, normalizing, UI), so each phase gets its own doc.
+- 2026-12-16: Start local on the Mac, plan hosted version later. Reason: fastest path to an MVP. (Revised 2026-12-26: hello-world page is published from M0.)
+- 2026-12-16: Pull from multiple sources and merge into one normalized list. Reason: no single source has everything.
+- 2026-12-16: Refresh daily plus manual refresh. Reason: daily is plenty for event data.
+- 2026-12-16: Cover the current and next month. Reason: the view stays useful near month-end.
+- 2026-12-16: Day detail view (zoom or sidebar) for crowded days. Reason: the grid can't fit every item on busy days.
+- 2026-12-16: Firefox added to the supported browsers (Safari, Chrome, Firefox). Reason: the user browses with Firefox.
+- 2026-12-16: Multi-day events show on every day they run, including days in a following month. Reason: needed to see everything at a glance.
+- 2026-12-16: Past days stay visible with their events. Reason: easier scanning of the full month, no extra cost.
+- 2026-12-16: Multiple sources and de-duplication are Should, right after the MVP. Reason: get one source working end to end first.
+- 2026-12-21: Architecture option A (scheduled data job plus static page) over a full server-and-database app and a Python fetcher. Reason: requirements are about reading stored data refreshed once a day.
+- 2026-12-21: TypeScript on Node 26 LTS, installed natively on the M5 Mac (arm64). Reason: user's comfort with Node, type checks help when merging messy data.
+- 2026-12-21: Custom CSS-grid calendar, no calendar library. Reason: specific needs (multi-day expansion, type filters, phone layout), avoids fighting a library.
+- 2026-12-21: Day detail resolved as a sidebar on desktop and a slide-up panel on phone.
+- 2026-12-21: Local-time events are stored without a time zone (`timeKind: local`) and shown as written. Fixed-moment events convert to Eastern.
+- 2026-12-21: Local scheduling through launchd, with a refresh on startup if data is over 24 hours old. Reason: a laptop can be asleep at the scheduled time.
+- 2026-12-26: Hosting on GitHub Pages with a public repository. Reason: free, and one account covers hosting plus the scheduled job (GitHub Actions).
+- 2026-12-26: First deploy included in M0. Reason: hosting problems show up early while they're cheap to fix.
+- 2026-12-26: Hosted refresh (M6) comes before the second source (M7). Reason: phone access is the end goal.
+- 2026-12-26: Hosted manual refresh is the GitHub "run workflow" trigger. Reason: simplest option with no server.
+- 2026-12-26: Prettier for formatting and `tsc --noEmit` for type checking, set up in M0. Reason: lightweight hygiene that also helps AI coding agents.

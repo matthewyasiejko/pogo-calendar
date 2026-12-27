@@ -1,0 +1,121 @@
+# Architecture
+
+## Approach
+
+A scheduled **data job** fetches and normalizes each source and writes `data/events.json`. A **static calendar page** reads that file and never contacts the sources. Locally, a tiny server serves the page and runs the Refresh button. All code is TypeScript on Node 26 LTS. This meets FR-1..FR-7 and keeps the hosted move small (NFR-1, NFR-6, NFR-8, NFR-11).
+
+## Stack
+
+- Runtime: Node.js 26 LTS, TypeScript (strict)
+- Calendar page: Vite + TypeScript, plain CSS grid, no calendar library
+- Fetch and parse: Node's built-in `fetch` plus an HTML parsing library (likely cheerio); exact method confirmed when inspecting Leek Duck's pages in M1
+- Tests: Vitest, run against saved sample pages in `test/fixtures/`
+- Formatting and checks: Prettier, `tsc --noEmit`
+- Dates: Temporal API (built into Node 26) for time zone handling
+- Local server: a minimal Node HTTP server (no framework unless needed)
+- Local scheduling: macOS launchd, plus refresh-on-startup if data is over 24 hours old
+- Hosting: GitHub Pages from a public repo, deployed by GitHub Actions; daily refresh by a scheduled GitHub Actions workflow (M6)
+
+## Components
+
+```mermaid
+flowchart LR
+  subgraph Job["Data job (TypeScript)"]
+    S1["sources/leekduck.ts<br/>fetch + parse"]
+    S2["sources/... (later)"]
+    N["normalize"]
+    M["merge + de-dupe (later)"]
+    S1 --> N
+    S2 --> N
+    N --> M
+  end
+  M --> E[("data/events.json")]
+  Job --> ST[("data/status.json<br/>per-source result + last run")]
+  L["launchd daily<br/>+ startup check"] --> Job
+  SRV["Local server"] -->|"Refresh button"| Job
+  E --> UI["Calendar page<br/>month grid, filters, day panel"]
+  ST --> UI
+  SRV --> UI
+```
+
+- **Source module** (one per source): fetches pages and parses them into the common format. Isolated, so adding or fixing one never touches another (NFR-9).
+- **Normalizer:** validates every item against the common format and drops or flags malformed ones.
+- **Merger (Should, FR-8/FR-9):** combines items across sources and de-duplicates the same event, keeping every source link. Until the second source exists, this passes items through unchanged.
+- **Refresh script:** runs sources, writes `events.json` and `status.json`. If a source fails, its previous items are kept and the failure is recorded (NFR-3, NFR-10).
+- **Local server:** serves the page and data and exposes a Refresh endpoint (FR-7).
+- **Calendar page:** month grid, type filters, source links, and the day panel.
+
+## Data model (normalized item)
+
+- `id`: stable ID (source + source's own identifier or URL)
+- `title`, `type` (event, raid boss, community day, raid hour, spotlight hour, other)
+- `timeKind`: `fixed` (a real moment, shown in US Eastern) or `local` (same clock time everywhere, shown as written)
+- `start`, `end`: date and time, interpreted per `timeKind`
+- `sources`: list of `{ name, url }`, with one entry now and several after merging (FR-5, FR-9)
+
+`status.json`: last run time, and per source: success or failure, item count, error message.
+
+## Key behaviors
+
+- **Multi-day events:** the page expands each item into every day it covers, including days in the next month (FR-3). Past days stay visible.
+- **Range:** the file holds items covering the current and next month.
+- **Time handling:** `fixed` events convert to Eastern, `local` events stay as written (NFR-4).
+- **Day detail (FR-6):** one component, shown as a sidebar on desktop and a slide-up panel on phone, listing every item for that day with its source link.
+- **Layout:** responsive from the start, checked at about 375px and on desktop in Safari, Chrome, and Firefox (NFR-5).
+- **Failure display:** a per-source warning and the last-updated time appear on the page (NFR-3).
+
+## Project structure (folders)
+
+```
+pogo-calendar/
+  AGENTS.md
+  src/sources/        one file per source (fetch + parse)
+  src/normalize.ts    common format and validation
+  src/merge.ts        merge + de-dupe (post-MVP)
+  src/refresh.ts      runs the job, writes data/
+  src/server.ts       local server + Refresh endpoint
+  web/                the calendar page (Vite)
+  data/               events.json, status.json (committed)
+  test/fixtures/      saved sample pages for parser tests
+  scripts/            launchd template and helper scripts
+  .github/workflows/  deploy (M0) and scheduled refresh (M6)
+  docs/               idea, requirements, architecture, decisions, milestones
+  prompts/            one prompt per milestone, plus close-milestone
+```
+
+## How NFRs are met
+
+- NFR-1: the page reads stored JSON only and never calls sources.
+- NFR-2: daily scheduled refresh (launchd locally, GitHub Actions hosted), startup refresh when stale, and a manual refresh.
+- NFR-3, NFR-10: per-source results in `status.json`, last good data kept, warning shown on the page.
+- NFR-4: Temporal-based conversion, `timeKind` field, tests around month and time-zone edges.
+- NFR-5: responsive CSS from M2, checked at about 375px and in three browsers.
+- NFR-6: one fetch per source per run, descriptive User-Agent, short delays, terms and robots check before each fetcher.
+- NFR-7: static site, no accounts or secrets, public repo.
+- NFR-8: GitHub Pages and Actions on the free plan.
+- NFR-9: one isolated module per source, parser tests against saved pages.
+- NFR-11: one-command local start, no Mac-specific code outside `scripts/`.
+
+## Testing approach
+
+Vitest. Parser tests run against saved pages in `test/fixtures/`. Unit tests cover normalization, day expansion (including month boundaries and both `timeKind` values), and merging. Each milestone also has a short manual check in `docs/milestones.md`.
+
+## Deployment and environments
+
+- **Local:** one command starts the server and page. launchd runs the daily refresh. If the data is over 24 hours old at startup (the laptop was asleep), it refreshes then.
+- **Hosted:** GitHub Pages from the public repo `pogo-calendar`, deployed by a GitHub Actions workflow on every push to `main`. M0 publishes a hello-world page, every later milestone redeploys it, and `data/events.json` and `data/status.json` are copied into the published site. The scheduled refresh arrives in M6.
+- **Hosted refresh (M6):** a scheduled workflow runs the refresh, commits changed data, and redeploys. Manual refresh is the workflow's "run workflow" trigger on GitHub. Note: pushes made with the default workflow token do not trigger other workflows, so the refresh workflow must deploy itself or dispatch the deploy explicitly. GitHub also disables scheduled workflows in a public repo after 60 days without repository activity, so M6 needs a safeguard.
+
+## Risks and how the plan reduces them
+
+- **Source layout changes:** parsers are tested against saved pages, and the page shows a warning while still displaying the last good data.
+- **Blocking or terms of use:** at most one automatic fetch per source per day, caching, and a terms and robots check before each fetcher is built. If a source blocks requests, respect it and report it; do not work around it.
+- **Merging mismatches:** keep per-source items intact so a bad merge can be undone, and add the merger only after one source works end to end.
+- **Laptop asleep at the scheduled time:** startup refresh covers it.
+- **Scheduled workflow stops silently:** the "last updated" time and per-source warning make it visible, and M6 adds a safeguard.
+- **Hosted fetch blocked from GitHub's servers:** tested at the start of M6.
+
+## Open questions
+
+- Exactly how to get data from Leek Duck (page parsing versus any structured data the site exposes), settled in M1.
+- Which sources to add after the MVP.

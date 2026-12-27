@@ -1,0 +1,120 @@
+# Milestones
+
+## Not yet (cut from first version)
+
+- Accounts, sharing, or other users
+- Notifications and reminders
+- Syncing to Google or Apple Calendar
+- A native mobile app
+- Anything beyond events and raid bosses (Pokédex or catch-rate tools, for example)
+
+## M0: Walking skeleton
+
+- Goal: the project runs locally, and a "hello" calendar page is published on GitHub Pages.
+- Covers: foundation for everything; NFR-8 ($0), NFR-11 (one-command start)
+- Includes: initialize the repo; Vite + TypeScript page; Vitest with one trivial passing test; create the public GitHub repo `pogo-calendar` (install GitHub's `gh` tool with Homebrew and log in); a GitHub Actions workflow that builds the page and deploys it to GitHub Pages; the site's base path set so it works at `username.github.io/pogo-calendar`.
+- Manual check:
+  1. `npm run dev` shows the hello page locally.
+  2. `npm test` passes.
+  3. Open `https://<username>.github.io/pogo-calendar/` on your Mac and on your phone and see the same hello page.
+- Commit point: tag `m0-done`
+
+## M1: Leek Duck to a plain list
+
+- Goal: real upcoming items from Leek Duck show up as a simple dated list, each linking to its source.
+- Covers: FR-1, FR-2, FR-5; NFR-6 (terms and robots check, one fetch per run, caching), NFR-9
+- Includes: first inspect Leek Duck's pages and decide how to extract data; check its terms and robots rules; save sample pages in `test/fixtures/`; a Leek Duck source module and the normalizer (title, type, timeKind, start, end, source link); a refresh command that writes `data/events.json` and a basic `data/status.json`; a plain list on the page; the deploy workflow also publishes the data files.
+- Manual check:
+  1. Run the refresh command and open `data/events.json`. Spot-check three items against Leek Duck's site (title, dates, type).
+  2. The page shows a dated list, and clicking an item opens the right Leek Duck page.
+  3. `npm test` passes parser tests against the saved pages.
+  4. Deploy check: push, wait for the deploy, and see the same list on the hosted page.
+- Commit point: tag `m1-done`
+
+## M2: Month calendar
+
+- Goal: a visual month grid for the current and next month.
+- Covers: FR-3; NFR-4 (Eastern and local-time handling), NFR-5 (phone width, three browsers)
+- Includes: month grid with a switch between current and next month; every item expanded onto every day it runs, including spills into the next month; past days stay visible; fixed-time items converted to Eastern, local-time items shown as written; responsive layout.
+- Manual check:
+  1. Find a multi-day event on Leek Duck. It appears on each of its days in the grid.
+  2. A multi-day event crossing a month boundary also shows in the next month.
+  3. At phone width (about 375px) the grid is readable, and it opens in Safari, Chrome, and Firefox.
+  4. Tests cover day expansion, including month boundaries and both timeKinds.
+  5. Deploy check: hosted page shows the grid.
+- Commit point: tag `m2-done`
+
+## M3: Filters
+
+- Goal: show only the item types you care about.
+- Covers: FR-4
+- Includes: type filter controls (events, raid bosses, community days, raid hours, spotlight hours, other); filters affect the whole grid; a clear all/reset.
+- Manual check:
+  1. Turn off raid bosses. They disappear from every day and the other types stay.
+  2. Turn off everything but one type and confirm only that type remains.
+  3. Reset restores everything, and the controls are usable with a thumb on a phone.
+  4. Deploy check: filters work on the hosted page.
+- Commit point: tag `m3-done`
+
+## M4: Day detail
+
+- Goal: tap or click a day to see everything on it.
+- Covers: FR-6; NFR-5
+- Includes: one day-detail component, a sidebar on desktop and a slide-up panel on phone; each item listed with its source link; respects the current filters; busy grid cells show the first few items and a "+N more" that opens the panel.
+- Manual check:
+  1. Open the busiest day. Every item for it is listed, and the links work.
+  2. Desktop shows a sidebar, and phone width shows a slide-up panel you can close.
+  3. Change a filter with the panel open. The list matches.
+  4. Deploy check: works on the hosted page, including on your phone.
+- Commit point: tag `m4-done`
+
+## M5: Refresh and reliability (local), completes the MVP
+
+- Goal: the data keeps itself current on your Mac, and problems are visible.
+- Covers: FR-7 (local); NFR-2, NFR-3, NFR-10, NFR-11
+- Includes: a single command starts the local server and page; a Refresh button that reruns the job; refresh on startup if data is over 24 hours old; a macOS launchd job for the daily refresh; "last updated" shown on the page; per-source warning when a fetch fails, with the last good data kept; per-source success and item count in `status.json`.
+- Manual check:
+  1. `npm start` serves the page, and Refresh updates the "last updated" time.
+  2. Simulate a failure (for example, turn off Wi-Fi and refresh). The old data stays, with a visible warning.
+  3. Edit `status.json` to a time over 24 hours old and restart. It refreshes by itself.
+  4. `launchctl list` shows the daily job.
+  5. Deploy check: the hosted page is unaffected and still loads.
+- Commit point: tag `m5-done` (MVP)
+- Note: if the session runs long, the launchd step can become its own short follow-up.
+
+## M6: Hosted refresh (phone access with no laptop)
+
+- Goal: the hosted calendar updates itself daily, so you can use it from your phone anytime.
+- Covers: NFR-2, NFR-3, NFR-8, NFR-11, hosted FR-7
+- Includes: first, test whether Leek Duck responds to requests from GitHub's servers; a scheduled GitHub Actions workflow that runs the refresh, commits changed data, and redeploys the page; a manual "run workflow" option for on-demand refresh (the hosted answer to the open Refresh question), usable from the GitHub website or app; a safeguard for GitHub's 60-day inactivity rule on scheduled workflows; the failure warning and "last updated" time on the hosted page.
+- Manual check:
+  1. Trigger the workflow manually. The run succeeds, a data commit appears (if anything changed), and the hosted page updates.
+  2. The hosted page shows a fresh "last updated" time.
+  3. The next day, confirm the scheduled run happened on its own.
+  4. If GitHub's servers get blocked by the source, the page shows the warning instead of silently going stale.
+- Commit point: tag `m6-done`
+
+## M7: Second source and merging
+
+- Goal: more complete data from more than one site, in one list.
+- Covers: FR-8, FR-9
+- Includes: choose a second source (such as a Pokémon GO news site) and check its terms; its own source module with saved sample pages and parser tests; the merge step that combines and de-duplicates the same event across sources and keeps every source link; the day panel shows all sources for an item.
+- Manual check:
+  1. Find an event listed by both sources. It appears once with two source links.
+  2. An event only one source has still appears.
+  3. Break one source on purpose. The other keeps working, with a warning for the broken one.
+  4. Deploy check: the hosted data includes both sources after the next refresh.
+- Commit point: tag `m7-done`
+
+## Status
+
+| Milestone                          | Status      | Tag     | Notes        |
+| ---------------------------------- | ----------- | ------- | ------------ |
+| M0 Walking skeleton                | Not started | m0-done |              |
+| M1 Leek Duck to a plain list       | Not started | m1-done |              |
+| M2 Month calendar                  | Not started | m2-done |              |
+| M3 Filters                         | Not started | m3-done |              |
+| M4 Day detail                      | Not started | m4-done |              |
+| M5 Refresh and reliability (local) | Not started | m5-done | MVP complete |
+| M6 Hosted refresh                  | Not started | m6-done |              |
+| M7 Second source and merging       | Not started | m7-done |              |
