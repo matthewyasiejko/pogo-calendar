@@ -238,110 +238,12 @@
     ]
   },
   {
-    "id": "leekduck:raid-boss:dedenne-wearing-holiday-attire",
-    "title": "Dedenne wearing Holiday Attire",
-    "type": "raid boss",
-    "timeKind": "local",
-    "start": "2026-12-23T06:00:00",
-    "end": "2026-12-28T20:00:00",
-    "sources": [
-      {
-        "name": "Leek Duck",
-        "url": "https://leekduck.com/raid-bosses/"
-      }
-    ]
-  },
-  {
-    "id": "leekduck:raid-boss:wooloo-wearing-holiday-attire",
-    "title": "Wooloo wearing Holiday Attire",
-    "type": "raid boss",
-    "timeKind": "local",
-    "start": "2026-12-23T06:00:00",
-    "end": "2026-12-28T20:00:00",
-    "sources": [
-      {
-        "name": "Leek Duck",
-        "url": "https://leekduck.com/raid-bosses/"
-      }
-    ]
-  },
-  {
-    "id": "leekduck:raid-boss:rolycoly",
-    "title": "Rolycoly",
-    "type": "raid boss",
-    "timeKind": "local",
-    "start": "2026-12-23T06:00:00",
-    "end": "2026-12-28T20:00:00",
-    "sources": [
-      {
-        "name": "Leek Duck",
-        "url": "https://leekduck.com/raid-bosses/"
-      }
-    ]
-  },
-  {
-    "id": "leekduck:raid-boss:sudowoodo-wearing-winter-attire",
-    "title": "Sudowoodo wearing winter attire",
-    "type": "raid boss",
-    "timeKind": "local",
-    "start": "2026-12-23T06:00:00",
-    "end": "2026-12-28T20:00:00",
-    "sources": [
-      {
-        "name": "Leek Duck",
-        "url": "https://leekduck.com/raid-bosses/"
-      }
-    ]
-  },
-  {
-    "id": "leekduck:raid-boss:tangrowth-wearing-holiday-attire",
-    "title": "Tangrowth wearing holiday attire",
-    "type": "raid boss",
-    "timeKind": "local",
-    "start": "2026-12-23T06:00:00",
-    "end": "2026-12-28T20:00:00",
-    "sources": [
-      {
-        "name": "Leek Duck",
-        "url": "https://leekduck.com/raid-bosses/"
-      }
-    ]
-  },
-  {
-    "id": "leekduck:raid-boss:charjabug-wearing-winter-attire",
-    "title": "Charjabug wearing winter attire",
-    "type": "raid boss",
-    "timeKind": "local",
-    "start": "2026-12-23T06:00:00",
-    "end": "2026-12-28T20:00:00",
-    "sources": [
-      {
-        "name": "Leek Duck",
-        "url": "https://leekduck.com/raid-bosses/"
-      }
-    ]
-  },
-  {
-    "id": "leekduck:raid-boss:clodsire-wearing-holiday-attire",
-    "title": "Clodsire wearing holiday attire",
-    "type": "raid boss",
-    "timeKind": "local",
-    "start": "2026-12-23T06:00:00",
-    "end": "2026-12-28T20:00:00",
-    "sources": [
-      {
-        "name": "Leek Duck",
-        "url": "https://leekduck.com/raid-bosses/"
-      }
-    ]
-  },
-  {
     "id": "leekduck:raid-boss:lugia",
     "title": "Lugia",
     "type": "raid boss",
     "timeKind": "local",
     "start": "2026-12-23T06:00:00",
-    "end": "2026-12-28T20:00:00",
+    "end": "2026-12-29T22:00:00",
     "sources": [
       {
         "name": "Leek Duck",
@@ -355,7 +257,7 @@
     "type": "raid boss",
     "timeKind": "local",
     "start": "2026-12-23T06:00:00",
-    "end": "2026-12-28T20:00:00",
+    "end": "2026-12-29T22:00:00",
     "sources": [
       {
         "name": "Leek Duck",
