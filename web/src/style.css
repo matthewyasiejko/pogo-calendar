@@ -117,6 +117,10 @@ body {
   background: white;
 }
 
+.calendar-layout {
+  position: relative;
+}
+
 .weekday {
   border-right: 1px solid #cbd2df;
   border-bottom: 1px solid #cbd2df;
@@ -146,6 +150,25 @@ body {
   font-weight: 700;
 }
 
+.day-open {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.day-open:focus-visible,
+.day-more:focus-visible,
+.day-detail button:focus-visible,
+.day-detail a:focus-visible {
+  outline: 3px solid #3659a7;
+  outline-offset: 2px;
+}
+
 .today .day-number {
   border-radius: 50%;
   background: #3659a7;
@@ -158,8 +181,7 @@ body {
 }
 
 .day-items {
-  max-height: 78px;
-  overflow-y: auto;
+  overflow: hidden;
   scrollbar-width: thin;
 }
 
@@ -196,6 +218,92 @@ body {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.day-more {
+  min-height: 24px;
+  border: 0;
+  border-radius: 0.2rem;
+  background: transparent;
+  color: #3659a7;
+  padding: 0 0.1rem;
+  font: inherit;
+  font-size: 0.68rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.day-detail-backdrop {
+  display: none;
+}
+
+.day-detail {
+  min-width: 0;
+  border: 1px solid #cbd2df;
+  background: white;
+  padding: 1rem;
+}
+
+.day-detail-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid #e2e6ee;
+  padding-bottom: 0.75rem;
+}
+
+.day-detail-header h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.day-detail-close {
+  min-height: 44px;
+  border: 1px solid #b8c0d1;
+  border-radius: 0.35rem;
+  background: white;
+  color: #172033;
+  padding: 0.35rem 0.65rem;
+  cursor: pointer;
+}
+
+.day-detail-list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0.75rem 0 0;
+  list-style: none;
+  overflow-y: auto;
+}
+
+.day-detail-item {
+  border-bottom: 1px solid #e2e6ee;
+  padding-bottom: 0.75rem;
+}
+
+.day-detail-item h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.day-detail-item p {
+  margin: 0.25rem 0;
+}
+
+.day-detail-type {
+  color: #536078;
+  text-transform: capitalize;
+}
+
+.day-detail-dates {
+  font-size: 0.9rem;
+}
+
+.day-detail-item a {
+  display: inline-block;
+  margin-top: 0.3rem;
+  color: #244c9b;
 }
 
 @media (max-width: 600px) {
@@ -236,16 +344,55 @@ body {
     font-size: 0.72rem;
   }
 
-  .day-items {
-    max-height: 55px;
-  }
-
   .calendar-item {
     grid-template-columns: 0.75rem minmax(0, 1fr);
   }
 
   .item-title {
     font-size: 0.62rem;
+  }
+
+  .day-more {
+    font-size: 0.6rem;
+  }
+
+  .day-detail-backdrop {
+    position: fixed;
+    z-index: 5;
+    inset: 0;
+    display: block;
+    border: 0;
+    background: rgb(23 32 51 / 45%);
+  }
+
+  .day-detail {
+    position: fixed;
+    z-index: 6;
+    inset: auto 0 0;
+    max-height: 75dvh;
+    border-radius: 1rem 1rem 0 0;
+    box-shadow: 0 -0.5rem 2rem rgb(23 32 51 / 18%);
+    animation: day-detail-slide-up 180ms ease-out;
+  }
+
+  .day-detail-list {
+    max-height: calc(75dvh - 6rem);
+  }
+}
+
+@keyframes day-detail-slide-up {
+  from {
+    transform: translateY(1rem);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .day-detail {
+    animation: none;
   }
 }
 
@@ -259,8 +406,22 @@ body {
     padding: 0.35rem;
   }
 
-  .day-items {
-    max-height: 118px;
+  .calendar-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    align-items: start;
+    gap: 1rem;
+  }
+
+  .calendar-layout:not(:has(.day-detail)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .day-detail {
+    position: sticky;
+    top: 1rem;
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
   }
 
   .calendar-item {

@@ -2,6 +2,17 @@ import { Temporal } from "@js-temporal/polyfill";
 import type { CalendarItem } from "../../src/normalize";
 
 export const EASTERN = "America/New_York";
+export const DAY_ITEM_PREVIEW_LIMIT = 3;
+
+export function previewDayItems<T>(items: T[]): {
+  visibleItems: T[];
+  remainingCount: number;
+} {
+  return {
+    visibleItems: items.slice(0, DAY_ITEM_PREVIEW_LIMIT),
+    remainingCount: Math.max(0, items.length - DAY_ITEM_PREVIEW_LIMIT),
+  };
+}
 
 export function easternToday(
   now: Temporal.ZonedDateTime = Temporal.Now.zonedDateTimeISO(EASTERN),

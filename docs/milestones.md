@@ -72,6 +72,7 @@
   3. Change a filter with the panel open. The list matches.
   4. Deploy check: works on the hosted page, including on your phone.
 - Commit point: tag `m4-done`
+- M4 deviations/completion: grid cells show the first three items and a "+N more" control. The day panel lists all currently filtered items with source links and formatted dates/times, and closes with Escape or its close controls. Automated tests, type checking, and build pass. Browser checks confirmed all 12 items appeared for a busy day, filtering updated the open panel, Escape closed it, and desktop/phone layouts use a sidebar/fixed bottom panel. Human approval received; hosted-page verification follows deployment.
 
 ## M5: Refresh and reliability (local), completes the MVP
 
@@ -119,7 +120,7 @@
 | M1 Leek Duck to a plain list       | Complete    | m1-done | Dated Leek Duck list, raid bosses, refresh, fixtures, and hosted data |
 | M2 Month calendar                  | Complete    | m2-done | Visual month grid, month switch, day expansion, and responsive layout |
 | M3 Filters                         | Complete    | m3-done | Type filters, reset, derived controls, and whole-grid filtering       |
-| M4 Day detail                      | Not started | m4-done |                                                                       |
+| M4 Day detail                      | Complete    | m4-done | Three-item previews, responsive day detail, and filter-aware panel    |
 | M5 Refresh and reliability (local) | Not started | m5-done | MVP complete                                                          |
 | M6 Hosted refresh                  | Not started | m6-done |                                                                       |
 | M7 Second source and merging       | Not started | m7-done |                                                                       |

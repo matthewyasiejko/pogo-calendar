@@ -44,7 +44,7 @@ flowchart LR
 - **Refresh script:** runs sources, writes `events.json` and `status.json`. If a source fails, its previous items are kept and the failure is recorded (NFR-3, NFR-10).
 - **Local server:** serves the page and data and exposes a Refresh endpoint (FR-7).
 - **Calendar page:** month grid, type filters, source links, and the day panel.
-- **M2 calendar module:** `web/src/calendar.ts` converts fixed items to US Eastern dates, keeps local items as written, and expands items into per-day entries. `web/src/main.ts` renders a fixed six-week CSS-grid month view; crowded cells scroll internally in M2, with day detail and "+N more" deferred.
+- **Calendar UI:** `web/src/calendar.ts` converts fixed items to US Eastern dates, keeps local items as written, expands items into per-day entries, and limits each cell preview to three items. `web/src/main.ts` renders the fixed six-week CSS-grid month view and opens the selected day's detail from the day control or "+N more"; `web/src/day-detail.ts` renders the responsive panel and source links.
 - **M3 filters module:** `web/src/filters.ts` derives available item types, manages enabled types, toggles/reset state, and filters items independently of the UI. `web/src/main.ts` derives controls from types present in the loaded data and reapplies the enabled types to the whole month grid.
 
 ## Data model (normalized item)
@@ -62,7 +62,7 @@ flowchart LR
 - **Multi-day events:** the page expands each item into every day it covers, including days in the next month (FR-3). Past days stay visible.
 - **Range:** the file holds items covering the current and next month.
 - **Time handling:** `fixed` events convert to Eastern, `local` events stay as written (NFR-4).
-- **Day detail (FR-6):** one component, shown as a sidebar on desktop and a slide-up panel on phone, listing every item for that day with its source link.
+- **Day detail (FR-6):** a desktop sidebar or phone slide-up panel lists every currently filtered item on the selected day with its source links. Escape closes the panel, and busy cells show the first three items plus a "+N more" control.
 - **Layout:** responsive from the start, checked at about 375px and on desktop in Safari, Chrome, and Firefox (NFR-5).
 - **Failure display:** a per-source warning and the last-updated time appear on the page (NFR-3).
 

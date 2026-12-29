@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { CalendarItem } from "../../src/normalize";
-import { expandItemToDays } from "./calendar";
+import { expandItemToDays, previewDayItems } from "./calendar";
 
 function item(overrides: Partial<CalendarItem>): CalendarItem {
   return {
@@ -18,6 +18,24 @@ function item(overrides: Partial<CalendarItem>): CalendarItem {
 describe("expandItemToDays", () => {
   it("expands a one-day item", () => {
     expect(expandItemToDays(item({}))).toEqual(["2026-03-10"]);
+  });
+
+  describe("previewDayItems", () => {
+    it("shows the first three items and reports the remainder", () => {
+      const items = ["one", "two", "three", "four", "five"];
+
+      expect(previewDayItems(items)).toEqual({
+        visibleItems: ["one", "two", "three"],
+        remainingCount: 2,
+      });
+    });
+
+    it("does not report remaining items when all fit in the preview", () => {
+      expect(previewDayItems(["one", "two"])).toEqual({
+        visibleItems: ["one", "two"],
+        remainingCount: 0,
+      });
+    });
   });
 
   it("expands a multi-day item", () => {

@@ -1,7 +1,8 @@
 import { Temporal } from "@js-temporal/polyfill";
 import "./style.css";
 import type { CalendarItem } from "../../src/normalize";
-import { easternToday, expandItemToDays } from "./calendar";
+import { easternToday, expandItemToDays, previewDayItems } from "./calendar";
+import { createDayDetail } from "./day-detail";
 import {
   allTypesEnabled,
   availableTypes,
@@ -15,6 +16,12 @@ if (!app) throw new Error("App root was not found");
 const appRoot = app;
 
 const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+let selectedDay: string | null = null;
+let closeOpenDay: (() => void) | null = null;
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") closeOpenDay?.();
+});
 
 function monthLabel(month: Temporal.PlainYearMonth): string {
   return new Intl.DateTimeFormat("en-US", {
@@ -38,6 +45,7 @@ function renderMonth(
   today: Temporal.PlainDate,
   activeTypes: Set<CalendarItem["type"]>,
 ): void {
+  closeOpenDay = null;
   appRoot.replaceChildren();
 
   const shell = createElement("main", "calendar");
@@ -100,6 +108,7 @@ function renderMonth(
   filters.append(filterTitle, filterControls, reset);
 
   const grid = createElement("section", "month-grid");
+  grid.setAttribute("aria-label", `${monthLabel(month)} calendar`);
   for (const weekday of weekdays) {
     const heading = createElement("div", "weekday");
     heading.textContent = weekday;
@@ -117,6 +126,11 @@ function renderMonth(
     }
   }
 
+  const openDay = (date: string): void => {
+    selectedDay = date;
+    renderMonth(items, month, today, activeTypes);
+    appRoot.querySelector<HTMLButtonElement>(".day-detail-close")?.focus();
+  };
   for (let index = 0; index < 42; index += 1) {
     const date = gridStart.add({ days: index });
     const dateString = date.toString();
@@ -129,11 +143,23 @@ function renderMonth(
     }
 
     const number = createElement("div", "day-number");
-    number.textContent = String(date.day);
+    const dayButton = createElement("button", "day-open");
+    dayButton.type = "button";
+    dayButton.textContent = String(date.day);
+    dayButton.dataset.day = dateString;
+    dayButton.setAttribute(
+      "aria-label",
+      `Open ${date.toLocaleString("en-US", { dateStyle: "full" })}`,
+    );
+    dayButton.setAttribute("aria-expanded", String(selectedDay === dateString));
+    dayButton.addEventListener("click", () => openDay(dateString));
+    number.append(dayButton);
     cell.append(number);
 
     const itemList = createElement("div", "day-items");
-    for (const item of expanded.get(dateString) ?? []) {
+    const dayItems = expanded.get(dateString) ?? [];
+    const { visibleItems, remainingCount } = previewDayItems(dayItems);
+    for (const item of visibleItems) {
       const source = item.sources[0];
       const link = createElement("a", "calendar-item");
       if (source) link.href = source.url;
@@ -150,11 +176,52 @@ function renderMonth(
       link.append(marker, titleText);
       itemList.append(link);
     }
+    if (remainingCount > 0) {
+      const more = createElement("button", "day-more");
+      more.type = "button";
+      more.textContent = `+${remainingCount} more`;
+      more.setAttribute(
+        "aria-label",
+        `Show all ${dayItems.length} items on ${date.toLocaleString("en-US", { dateStyle: "full" })}`,
+      );
+      more.addEventListener("click", () => openDay(dateString));
+      itemList.append(more);
+    }
     cell.append(itemList);
+    cell.addEventListener("click", (event) => {
+      if (event.target instanceof Element && event.target.closest("a, button"))
+        return;
+      openDay(dateString);
+    });
     grid.append(cell);
   }
 
-  shell.append(header, filters, grid);
+  const layout = createElement("div", "calendar-layout");
+  layout.append(grid);
+  if (selectedDay) {
+    const detailItems = expanded.get(selectedDay) ?? [];
+    const backdrop = createElement("button", "day-detail-backdrop");
+    backdrop.type = "button";
+    backdrop.setAttribute("aria-label", "Close day details");
+    const closeDay = (): void => {
+      const closingDay = selectedDay;
+      selectedDay = null;
+      renderMonth(items, month, today, activeTypes);
+      if (closingDay) {
+        appRoot
+          .querySelector<HTMLButtonElement>(`button[data-day="${closingDay}"]`)
+          ?.focus();
+      }
+    };
+    backdrop.addEventListener("click", closeDay);
+    closeOpenDay = closeDay;
+    layout.append(
+      backdrop,
+      createDayDetail(selectedDay, detailItems, closeDay),
+    );
+  }
+
+  shell.append(header, filters, layout);
   appRoot.append(shell);
 }
 
