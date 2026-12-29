@@ -106,8 +106,8 @@ Vitest. Parser tests run against saved pages in `test/fixtures/`. Unit tests cov
 ## Deployment and environments
 
 - **Local:** `npm start` starts the server and page. launchd runs the daily refresh at 6:00 AM and runs it when the agent is loaded; a missed calendar interval runs after the Mac wakes. If any source's last success is over 24 hours old at startup, the server refreshes then. Install with `./scripts/install-launchd.sh`, verify with `launchctl list | grep com.pogo-calendar.refresh`, and remove it with `./scripts/uninstall-launchd.sh`.
-- **Hosted:** GitHub Pages from the public repo `pogo-calendar`, deployed by a GitHub Actions workflow on every push to `main`. M0 publishes a hello-world page, every later milestone redeploys it, and `data/events.json` and `data/status.json` are copied into the published site. The scheduled refresh arrives in M6.
-- **Hosted refresh (M6):** a scheduled workflow runs the refresh, commits changed data, and redeploys. Manual refresh is the workflow's "run workflow" trigger on GitHub. Note: pushes made with the default workflow token do not trigger other workflows, so the refresh workflow must deploy itself or dispatch the deploy explicitly. GitHub also disables scheduled workflows in a public repo after 60 days without repository activity, so M6 needs a safeguard.
+- **Hosted:** GitHub Pages from the public repo `pogo-calendar`, deployed by a GitHub Actions workflow on every push to `main`. M0 publishes a hello-world page, every later milestone redeploys it, and `data/events.json` and `data/status.json` are copied into the published site.
+- **Hosted refresh (M6):** a scheduled workflow runs the refresh, commits changed data, and explicitly dispatches the deploy workflow. Manual refresh uses the same workflow's "run workflow" trigger on GitHub. Pushes made with the default workflow token do not trigger other workflows, so deployment is dispatched directly. The daily data commit provides repository activity to avoid GitHub's 60-day scheduled-workflow disablement rule.
 
 ## Risks and how the plan reduces them
 

@@ -46,4 +46,4 @@
 
 - Which additional sources beyond Leek Duck are worth including (for FR-8)?
 - Do the sources' terms allow this kind of fetching? (Check per source before building.)
-- Will Leek Duck respond to requests from GitHub's servers? (Test at the start of M6.)
+- Will Leek Duck respond to requests from GitHub's servers? (Test at the start of M6.) Confirmed by the hosted M6 probe.

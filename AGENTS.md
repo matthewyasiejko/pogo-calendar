@@ -8,7 +8,7 @@ A personal Pokémon GO calendar. A daily data job pulls events and raid bosses f
 
 ## Stack and commands
 
-- Stack: Node.js 26 LTS, TypeScript (strict), Vite (calendar page), Vitest, Prettier. No calendar library. Hosting on GitHub Pages; scheduled refresh by GitHub Actions (later milestone).
+- Stack: Node.js 26 LTS, TypeScript (strict), Vite (calendar page), Vitest, Prettier. No calendar library. Hosting on GitHub Pages; scheduled refresh by GitHub Actions.
 - Machine: Apple Silicon Mac (arm64), Node installed with nvm. Use `.nvmrc`.
 - Install: `npm install`
 - Run page (dev): `npm run dev`
@@ -49,7 +49,7 @@ A personal Pokémon GO calendar. A daily data job pulls events and raid bosses f
 
 ## Current state
 
-- Last completed milestone: M5 Refresh and reliability (local)
-- Next milestone: M6 Hosted refresh
-- Known issues: Leek Duck Terms of Use/acceptable-use page was not discoverable; robots.txt has only sitemap declarations. Safari and Firefox M2 layout checks could not be performed in this environment.
-- Open question: none for M5
+- Last completed milestone: M6 Hosted refresh
+- Next milestone: M7 Second source and merging
+- Known issues: Leek Duck Terms of Use/acceptable-use page was not discoverable; robots.txt has only sitemap declarations. Safari and Firefox M2 layout checks could not be performed in this environment. GitHub's 60-day safeguard relies on daily data commits; GitHub documentation does not explicitly confirm how `GITHUB_TOKEN` commits count toward repository activity.
+- Open question: none for M6

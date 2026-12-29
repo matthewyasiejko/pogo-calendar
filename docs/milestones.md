@@ -99,6 +99,7 @@
   3. The next day, confirm the scheduled run happened on its own.
   4. If GitHub's servers get blocked by the source, the page shows the warning instead of silently going stale.
 - Commit point: tag `m6-done`
+- M6 deviations/completion: a GitHub-hosted probe confirmed Leek Duck responded successfully with 68 items. The refresh workflow runs on a daily schedule and by manual dispatch, commits changed data, and explicitly dispatches the Pages deployment because `GITHUB_TOKEN` pushes do not trigger other workflows. The public-repository 60-day safeguard is the daily data commit, subject to GitHub's repository-activity behavior. The hosted page already renders the last-success time and per-source warning from `status.json`.
 
 ## M7: Second source and merging
 
@@ -114,13 +115,13 @@
 
 ## Status
 
-| Milestone                          | Status      | Tag     | Notes                                                                 |
-| ---------------------------------- | ----------- | ------- | --------------------------------------------------------------------- |
-| M0 Walking skeleton                | Complete    | m0-done | Deployed via GitHub Pages Actions; workflow explicitly enables Pages  |
-| M1 Leek Duck to a plain list       | Complete    | m1-done | Dated Leek Duck list, raid bosses, refresh, fixtures, and hosted data |
-| M2 Month calendar                  | Complete    | m2-done | Visual month grid, month switch, day expansion, and responsive layout |
-| M3 Filters                         | Complete    | m3-done | Type filters, reset, derived controls, and whole-grid filtering       |
-| M4 Day detail                      | Complete    | m4-done | Three-item previews, responsive day detail, and filter-aware panel    |
-| M5 Refresh and reliability (local) | Complete    | m5-done | Local server, daily refresh, failure handling, and status             |
-| M6 Hosted refresh                  | Not started | m6-done |                                                                       |
-| M7 Second source and merging       | Not started | m7-done |                                                                       |
+| Milestone                          | Status      | Tag     | Notes                                                                            |
+| ---------------------------------- | ----------- | ------- | -------------------------------------------------------------------------------- |
+| M0 Walking skeleton                | Complete    | m0-done | Deployed via GitHub Pages Actions; workflow explicitly enables Pages             |
+| M1 Leek Duck to a plain list       | Complete    | m1-done | Dated Leek Duck list, raid bosses, refresh, fixtures, and hosted data            |
+| M2 Month calendar                  | Complete    | m2-done | Visual month grid, month switch, day expansion, and responsive layout            |
+| M3 Filters                         | Complete    | m3-done | Type filters, reset, derived controls, and whole-grid filtering                  |
+| M4 Day detail                      | Complete    | m4-done | Three-item previews, responsive day detail, and filter-aware panel               |
+| M5 Refresh and reliability (local) | Complete    | m5-done | Local server, daily refresh, failure handling, and status                        |
+| M6 Hosted refresh                  | Complete    | m6-done | Hosted probe passed; workflow, phone instructions, and deployment dispatch added |
+| M7 Second source and merging       | Not started | m7-done |                                                                                  |
