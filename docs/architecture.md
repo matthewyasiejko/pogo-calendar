@@ -55,7 +55,7 @@ flowchart LR
 - `start`, `end`: date and time, interpreted per `timeKind`
 - `sources`: list of `{ name, url }`, with one entry now and several after merging (FR-5, FR-9)
 
-`status.json`: last run time, and per source: success or failure, item count, error message.
+`status.json`: last run time, and per source: success or failure, item count, last successful refresh time, and error message. A failed source keeps its last successful items and timestamp.
 
 ## Key behaviors
 
@@ -64,7 +64,8 @@ flowchart LR
 - **Time handling:** `fixed` events convert to Eastern, `local` events stay as written (NFR-4).
 - **Day detail (FR-6):** a desktop sidebar or phone slide-up panel lists every currently filtered item on the selected day with its source links. Escape closes the panel, and busy cells show the first three items plus a "+N more" control.
 - **Layout:** responsive from the start, checked at about 375px and on desktop in Safari, Chrome, and Firefox (NFR-5).
-- **Failure display:** a per-source warning and the last-updated time appear on the page (NFR-3).
+- **Failure display:** a per-source warning, result count, and last-updated time appear on the page (NFR-3, NFR-10).
+- **Local refresh:** the server refreshes on startup if any source's last success is over 24 hours old. Only the local server exposes the Refresh button; it bypasses the source cache, runs the job, and reloads the calendar data. Startup and launchd runs retain the daily cache behavior. The static hosted page remains read-only until M6.
 
 ## Project structure (folders)
 
@@ -104,7 +105,7 @@ Vitest. Parser tests run against saved pages in `test/fixtures/`. Unit tests cov
 
 ## Deployment and environments
 
-- **Local:** one command starts the server and page. launchd runs the daily refresh. If the data is over 24 hours old at startup (the laptop was asleep), it refreshes then.
+- **Local:** `npm start` starts the server and page. launchd runs the daily refresh at 6:00 AM and runs it when the agent is loaded; a missed calendar interval runs after the Mac wakes. If any source's last success is over 24 hours old at startup, the server refreshes then. Install with `./scripts/install-launchd.sh`, verify with `launchctl list | grep com.pogo-calendar.refresh`, and remove it with `./scripts/uninstall-launchd.sh`.
 - **Hosted:** GitHub Pages from the public repo `pogo-calendar`, deployed by a GitHub Actions workflow on every push to `main`. M0 publishes a hello-world page, every later milestone redeploys it, and `data/events.json` and `data/status.json` are copied into the published site. The scheduled refresh arrives in M6.
 - **Hosted refresh (M6):** a scheduled workflow runs the refresh, commits changed data, and redeploys. Manual refresh is the workflow's "run workflow" trigger on GitHub. Note: pushes made with the default workflow token do not trigger other workflows, so the refresh workflow must deploy itself or dispatch the deploy explicitly. GitHub also disables scheduled workflows in a public repo after 60 days without repository activity, so M6 needs a safeguard.
 

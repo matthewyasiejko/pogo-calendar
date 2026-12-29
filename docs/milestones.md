@@ -82,11 +82,11 @@
 - Manual check:
   1. `npm start` serves the page, and Refresh updates the "last updated" time.
   2. Simulate a failure (for example, turn off Wi-Fi and refresh). The old data stays, with a visible warning.
-  3. Edit `status.json` to a time over 24 hours old and restart. It refreshes by itself.
-  4. `launchctl list` shows the daily job.
-  5. Deploy check: the hosted page is unaffected and still loads.
+  3. Edit `sources.leekduck.lastSuccess` in `data/status.json` to a time over 24 hours old and restart. It refreshes by itself.
+  4. Run `./scripts/install-launchd.sh`, then `launchctl list | grep com.pogo-calendar.refresh` shows the daily job. Run `./scripts/uninstall-launchd.sh` to remove it.
+  5. Deploy check: the hosted page is unaffected, remains read-only, and still loads.
 - Commit point: tag `m5-done` (MVP)
-- Note: if the session runs long, the launchd step can become its own short follow-up.
+- M5 deviations/completion: the local Refresh button bypasses the cache; startup and launchd refreshes retain the daily cache behavior. Source page requests time out after 12 seconds each to keep manual refresh under 30 seconds. The Refresh control is absent from the static hosted page. launchd runs daily at 6:00 AM, on load, and after wake if the scheduled time was missed. Automated checks passed; human testing and approval received.
 
 ## M6: Hosted refresh (phone access with no laptop)
 
@@ -121,6 +121,6 @@
 | M2 Month calendar                  | Complete    | m2-done | Visual month grid, month switch, day expansion, and responsive layout |
 | M3 Filters                         | Complete    | m3-done | Type filters, reset, derived controls, and whole-grid filtering       |
 | M4 Day detail                      | Complete    | m4-done | Three-item previews, responsive day detail, and filter-aware panel    |
-| M5 Refresh and reliability (local) | Not started | m5-done | MVP complete                                                          |
+| M5 Refresh and reliability (local) | Complete    | m5-done | Local server, daily refresh, failure handling, and status             |
 | M6 Hosted refresh                  | Not started | m6-done |                                                                       |
 | M7 Second source and merging       | Not started | m7-done |                                                                       |

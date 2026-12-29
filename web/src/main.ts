@@ -10,6 +10,19 @@ import {
   toggleType,
 } from "./filters";
 
+interface DisplayStatus {
+  lastRun: string;
+  sources: Record<
+    string,
+    {
+      success: boolean;
+      itemCount: number;
+      lastSuccess?: string | null;
+      error: string | null;
+    }
+  >;
+}
+
 const app = document.querySelector<HTMLDivElement>("#app");
 
 if (!app) throw new Error("App root was not found");
@@ -18,6 +31,8 @@ const appRoot = app;
 const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 let selectedDay: string | null = null;
 let closeOpenDay: (() => void) | null = null;
+let refreshInProgress = false;
+let refreshNotice = "";
 
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") closeOpenDay?.();
@@ -39,11 +54,22 @@ function createElement<K extends keyof HTMLElementTagNameMap>(
   return element;
 }
 
+function formatTimestamp(timestamp: string): string {
+  const date = new Date(timestamp);
+  if (Number.isNaN(date.getTime())) return "unknown";
+  return new Intl.DateTimeFormat("en-US", {
+    dateStyle: "medium",
+    timeStyle: "short",
+  }).format(date);
+}
+
 function renderMonth(
   items: CalendarItem[],
   month: Temporal.PlainYearMonth,
   today: Temporal.PlainDate,
   activeTypes: Set<CalendarItem["type"]>,
+  status: DisplayStatus | null,
+  statusError: string | null,
 ): void {
   closeOpenDay = null;
   appRoot.replaceChildren();
@@ -72,12 +98,91 @@ function renderMonth(
       target.year === month.year && target.month === month.month,
     );
     button.addEventListener("click", () =>
-      renderMonth(items, target, today, activeTypes),
+      renderMonth(items, target, today, activeTypes, status, statusError),
     );
     controls.append(button);
   }
 
   header.append(title, controls);
+
+  const refreshPanel = createElement("section", "refresh-panel");
+  const refreshButton = createElement("button", "refresh-button");
+  refreshButton.type = "button";
+  refreshButton.disabled = refreshInProgress;
+  refreshButton.textContent = refreshInProgress ? "Refreshing…" : "Refresh";
+  const refreshMessage = createElement("p", "refresh-message");
+  refreshMessage.setAttribute("aria-live", "polite");
+  refreshMessage.textContent = refreshNotice;
+
+  const lastSuccessTimes = Object.values(status?.sources ?? {})
+    .map(
+      (source) =>
+        source.lastSuccess ?? (source.success ? status?.lastRun : null),
+    )
+    .filter(
+      (timestamp): timestamp is string =>
+        timestamp !== null && timestamp !== undefined,
+    )
+    .map((timestamp) => Date.parse(timestamp))
+    .filter(Number.isFinite);
+  const lastUpdated = createElement("p", "last-updated");
+  lastUpdated.textContent = lastSuccessTimes.length
+    ? `Last updated: ${formatTimestamp(new Date(Math.min(...lastSuccessTimes)).toISOString())}`
+    : "Last updated: never";
+
+  const sourceResults = createElement("div", "source-results");
+  for (const [name, source] of Object.entries(status?.sources ?? {})) {
+    const result = createElement(
+      "p",
+      source.success ? "source-result" : "source-result source-warning",
+    );
+    result.textContent = source.success
+      ? `${name}: ${source.itemCount} items`
+      : `${name}: refresh failed; keeping ${source.itemCount} items. ${source.error ?? "Unknown error"}`;
+    sourceResults.append(result);
+  }
+  if (statusError) {
+    const error = createElement("p", "source-result source-warning");
+    error.textContent = `Could not load refresh status: ${statusError}`;
+    sourceResults.append(error);
+  }
+
+  refreshButton.addEventListener("click", async () => {
+    refreshInProgress = true;
+    refreshNotice = "Refreshing data…";
+    refreshButton.disabled = true;
+    refreshButton.textContent = "Refreshing…";
+    refreshMessage.textContent = refreshNotice;
+    try {
+      const response = await fetch(`${import.meta.env.BASE_URL}api/refresh`, {
+        method: "POST",
+      });
+      if (!response.ok) {
+        const result: unknown = await response.json();
+        const detail =
+          typeof result === "object" &&
+          result !== null &&
+          "error" in result &&
+          typeof result.error === "string"
+            ? `: ${result.error}`
+            : "";
+        throw new Error(`Refresh failed (${response.status})${detail}`);
+      }
+      refreshNotice = "Refresh complete.";
+      refreshInProgress = false;
+      await load(false);
+    } catch (error) {
+      refreshInProgress = false;
+      refreshNotice = `Refresh failed: ${error instanceof Error ? error.message : String(error)}`;
+      refreshButton.disabled = false;
+      refreshButton.textContent = "Refresh";
+      refreshMessage.textContent = refreshNotice;
+    }
+  });
+  if (import.meta.env.LOCAL_REFRESH) {
+    refreshPanel.append(refreshButton, refreshMessage);
+  }
+  refreshPanel.append(lastUpdated, sourceResults);
 
   const filters = createElement("section", "type-filters");
   const filterTitle = createElement("h2");
@@ -93,7 +198,7 @@ function renderMonth(
     labelText.textContent = type;
     checkbox.addEventListener("change", () => {
       const next = toggleType(activeTypes, type, checkbox.checked);
-      renderMonth(items, month, today, next);
+      renderMonth(items, month, today, next, status, statusError);
     });
     label.append(checkbox, labelText);
     filterControls.append(label);
@@ -103,7 +208,14 @@ function renderMonth(
   reset.type = "button";
   reset.textContent = "Reset";
   reset.addEventListener("click", () =>
-    renderMonth(items, month, today, allTypesEnabled(availableTypes(items))),
+    renderMonth(
+      items,
+      month,
+      today,
+      allTypesEnabled(availableTypes(items)),
+      status,
+      statusError,
+    ),
   );
   filters.append(filterTitle, filterControls, reset);
 
@@ -128,7 +240,7 @@ function renderMonth(
 
   const openDay = (date: string): void => {
     selectedDay = date;
-    renderMonth(items, month, today, activeTypes);
+    renderMonth(items, month, today, activeTypes, status, statusError);
     appRoot.querySelector<HTMLButtonElement>(".day-detail-close")?.focus();
   };
   for (let index = 0; index < 42; index += 1) {
@@ -206,7 +318,7 @@ function renderMonth(
     const closeDay = (): void => {
       const closingDay = selectedDay;
       selectedDay = null;
-      renderMonth(items, month, today, activeTypes);
+      renderMonth(items, month, today, activeTypes, status, statusError);
       if (closingDay) {
         appRoot
           .querySelector<HTMLButtonElement>(`button[data-day="${closingDay}"]`)
@@ -221,24 +333,40 @@ function renderMonth(
     );
   }
 
-  shell.append(header, filters, layout);
+  shell.append(header, refreshPanel, filters, layout);
   appRoot.append(shell);
 }
 
-async function load(): Promise<void> {
-  appRoot.innerHTML =
-    '<main class="calendar"><h1>Pokémon GO Calendar</h1><p>Loading…</p></main>';
+async function load(showLoading = true): Promise<void> {
+  if (showLoading) {
+    appRoot.innerHTML =
+      '<main class="calendar"><h1>Pokémon GO Calendar</h1><p>Loading…</p></main>';
+  }
+  const statusRequest = fetch(`${import.meta.env.BASE_URL}status.json`)
+    .then(async (response) => {
+      if (!response.ok)
+        throw new Error(`Could not load status (${response.status})`);
+      return (await response.json()) as DisplayStatus;
+    })
+    .then((value) => ({ value, error: null }))
+    .catch((error: unknown) => ({
+      value: null,
+      error: error instanceof Error ? error.message : String(error),
+    }));
   const response = await fetch(`${import.meta.env.BASE_URL}events.json`);
   if (!response.ok) {
     throw new Error(`Could not load events (${response.status})`);
   }
   const items = (await response.json()) as CalendarItem[];
+  const { value: status, error: statusError } = await statusRequest;
   const today = easternToday();
   renderMonth(
     items,
     today.with({ day: 1 }).toPlainYearMonth(),
     today,
     allTypesEnabled(availableTypes(items)),
+    status,
+    statusError,
   );
 }
 

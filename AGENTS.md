@@ -14,10 +14,12 @@ A personal Pokémon GO calendar. A daily data job pulls events and raid bosses f
 - Run page (dev): `npm run dev`
 - Refresh data (from M1): `npm run refresh`
 - Force a same-day refresh/cache bypass: `FORCE_REFRESH=1 npm run refresh`
-- Run everything locally (from M5): `npm start`
+- Run everything locally: `npm start`
 - Test: `npm test`
 - Type check: `npm run typecheck` Format: `npm run format`
 - Keep these script names stable. If you add or change a command, update this section.
+- Install the macOS daily refresh: `./scripts/install-launchd.sh`
+- Remove it: `./scripts/uninstall-launchd.sh`
 
 ## Conventions
 
@@ -47,7 +49,7 @@ A personal Pokémon GO calendar. A daily data job pulls events and raid bosses f
 
 ## Current state
 
-- Last completed milestone: M4 Day detail
-- Next milestone: M5 (prompts/05-local-refresh.md)
+- Last completed milestone: M5 Refresh and reliability (local)
+- Next milestone: M6 Hosted refresh
 - Known issues: Leek Duck Terms of Use/acceptable-use page was not discoverable; robots.txt has only sitemap declarations. Safari and Firefox M2 layout checks could not be performed in this environment.
-- Open question: none for M4
+- Open question: none for M5

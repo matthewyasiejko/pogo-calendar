@@ -58,6 +58,51 @@ body {
   color: white;
 }
 
+.refresh-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.75rem;
+  margin-bottom: 0.75rem;
+  border: 1px solid #cbd2df;
+  border-radius: 0.35rem;
+  background: white;
+  padding: 0.5rem 0.65rem;
+}
+
+.refresh-button {
+  min-height: 44px;
+  border: 1px solid #3659a7;
+  border-radius: 0.35rem;
+  background: #3659a7;
+  color: white;
+  padding: 0.4rem 0.8rem;
+  cursor: pointer;
+}
+
+.refresh-button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.refresh-message,
+.last-updated,
+.source-result {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.source-results {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+}
+
+.source-warning {
+  color: #9b1c1c;
+  font-weight: 600;
+}
+
 .type-filters {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;

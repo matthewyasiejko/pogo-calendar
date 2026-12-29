@@ -8,6 +8,7 @@ export const LEEKDUCK_EVENTS_URL = "https://leekduck.com/events/";
 export const LEEKDUCK_RAIDS_URL = "https://leekduck.com/raid-bosses/";
 export const LEEKDUCK_USER_AGENT =
   "pogo-calendar/0.1 (personal event calendar; repository maintainer)";
+const REQUEST_TIMEOUT_MS = 12_000;
 
 export interface FetchOptions {
   cacheDir?: string;
@@ -45,6 +46,7 @@ async function fetchPage(url: string, options: FetchOptions): Promise<string> {
 
     const response = await fetch(url, {
       headers: { "User-Agent": options.userAgent ?? LEEKDUCK_USER_AGENT },
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     });
     if (!response.ok)
       throw new Error(`Leek Duck fetch failed (${response.status}) for ${url}`);
@@ -55,6 +57,7 @@ async function fetchPage(url: string, options: FetchOptions): Promise<string> {
 
   const response = await fetch(url, {
     headers: { "User-Agent": options.userAgent ?? LEEKDUCK_USER_AGENT },
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
   });
   if (!response.ok)
     throw new Error(`Leek Duck fetch failed (${response.status}) for ${url}`);

@@ -9,6 +9,7 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "refresh": "tsx src/refresh.ts",
+    "start": "tsx src/server.ts",
     "format": "prettier --write ."
   },
   "devDependencies": {

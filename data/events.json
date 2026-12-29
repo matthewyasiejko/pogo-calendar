@@ -364,20 +364,6 @@
     ]
   },
   {
-    "id": "leekduck:pokemonspotlighthour2026-12-24",
-    "title": "Delibird Spotlight Hour",
-    "type": "spotlight hour",
-    "timeKind": "local",
-    "start": "2026-12-24T18:00:00",
-    "end": "2026-12-24T19:00:00",
-    "sources": [
-      {
-        "name": "Leek Duck",
-        "url": "https://leekduck.com/events/pokemonspotlighthour2026-12-24/"
-      }
-    ]
-  },
-  {
     "id": "leekduck:holiday-gift-timed-research",
     "title": "Holiday Gift Timed Research",
     "type": "other",
@@ -388,20 +374,6 @@
       {
         "name": "Leek Duck",
         "url": "https://leekduck.com/events/holiday-gift-timed-research/"
-      }
-    ]
-  },
-  {
-    "id": "leekduck:chingling-hatch-day-2026",
-    "title": "Chingling Hatch Day",
-    "type": "event",
-    "timeKind": "local",
-    "start": "2026-12-26T11:00:00",
-    "end": "2026-12-26T17:00:00",
-    "sources": [
-      {
-        "name": "Leek Duck",
-        "url": "https://leekduck.com/events/chingling-hatch-day-2026/"
       }
     ]
   },
