@@ -378,6 +378,34 @@
     ]
   },
   {
+    "id": "pokemon-go-hub:pokemon-go-chingling-hatch-day-december-2026",
+    "title": "Pokémon GO Chingling Hatch Day (December 2026)",
+    "type": "event",
+    "timeKind": "local",
+    "start": "2026-12-26T11:00:00",
+    "end": "2026-12-26T17:00:00",
+    "sources": [
+      {
+        "name": "Pokémon GO Hub",
+        "url": "https://pokemongohub.net/post/event/pokemon-go-chingling-hatch-day-december-2026/"
+      }
+    ]
+  },
+  {
+    "id": "pokemon-go-hub:this-week-in-pokemon-go-december-21-27-2026",
+    "title": "This Week in Pokémon GO: December 21–27, 2026",
+    "type": "event",
+    "timeKind": "local",
+    "start": "2026-12-26T11:00:00",
+    "end": "2026-12-26T17:00:00",
+    "sources": [
+      {
+        "name": "Pokémon GO Hub",
+        "url": "https://pokemongohub.net/post/event/this-week-in-pokemon-go-december-21-27-2026/"
+      }
+    ]
+  },
+  {
     "id": "leekduck:max-mondays-2026-12-28",
     "title": "Dynamax Magikarp during Max Monday",
     "type": "other",
@@ -616,6 +644,20 @@
     ]
   },
   {
+    "id": "pokemon-go-hub:super-mega-froslass-raid-day",
+    "title": "Super Mega Froslass Raid Day",
+    "type": "raid boss",
+    "timeKind": "local",
+    "start": "2027-01-09T14:00:00",
+    "end": "2027-01-09T17:00:00",
+    "sources": [
+      {
+        "name": "Pokémon GO Hub",
+        "url": "https://pokemongohub.net/post/event/super-mega-froslass-raid-day/"
+      }
+    ]
+  },
+  {
     "id": "leekduck:max-mondays-2027-01-11",
     "title": "Dynamax Slowpoke during Max Monday",
     "type": "other",
@@ -710,6 +752,20 @@
       {
         "name": "Leek Duck",
         "url": "https://leekduck.com/events/january-communityday2027/"
+      }
+    ]
+  },
+  {
+    "id": "pokemon-go-hub:gigantamax-inteleon-special-max-battle-event",
+    "title": "Gigantamax Inteleon Special Max Battle Event (GMT+8 to GMT+14 Only)",
+    "type": "event",
+    "timeKind": "local",
+    "start": "2027-01-17T00:00:00",
+    "end": "2027-01-17T17:00:00",
+    "sources": [
+      {
+        "name": "Pokémon GO Hub",
+        "url": "https://pokemongohub.net/post/event/gigantamax-inteleon-special-max-battle-event/"
       }
     ]
   },

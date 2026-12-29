@@ -91,11 +91,18 @@ describe("runRefresh", () => {
           ],
         },
       ],
+      fetchPokemonGoHubItems: async () => [],
     });
 
     expect(status.sources.leekduck).toEqual({
       success: true,
       itemCount: 1,
+      lastSuccess: now.toISOString(),
+      error: null,
+    });
+    expect(status.sources["pokemon-go-hub"]).toEqual({
+      success: true,
+      itemCount: 0,
       lastSuccess: now.toISOString(),
       error: null,
     });
@@ -133,16 +140,44 @@ describe("runRefresh", () => {
       fetchItems: async () => {
         throw new Error("Network unavailable");
       },
+      fetchPokemonGoHubItems: async () => [
+        {
+          id: "pokemon-go-hub:other",
+          title: "Other source event",
+          type: "event",
+          timeKind: "local",
+          start: "2026-12-29T10:00",
+          end: "2026-12-29T11:00",
+          sources: [
+            {
+              name: "Pokémon GO Hub",
+              url: "https://pokemongohub.net/post/event/other/",
+            },
+          ],
+        },
+      ],
     });
 
     expect(
       JSON.parse(await readFile(join(dataDir, "events.json"), "utf8")),
-    ).toEqual([item]);
+    ).toEqual([
+      item,
+      expect.objectContaining({
+        id: "pokemon-go-hub:other",
+        title: "Other source event",
+      }),
+    ]);
     expect(status.sources.leekduck).toEqual({
       success: false,
       itemCount: 1,
       lastSuccess: "2026-12-27T12:00:00.000Z",
       error: "Network unavailable",
+    });
+    expect(status.sources["pokemon-go-hub"]).toEqual({
+      success: true,
+      itemCount: 1,
+      lastSuccess: now.toISOString(),
+      error: null,
     });
     expect(
       JSON.parse(await readFile(join(dataDir, "status.json"), "utf8")),

@@ -8,7 +8,7 @@ A scheduled **data job** fetches and normalizes each source and writes `data/eve
 
 - Runtime: Node.js 26 LTS, TypeScript (strict)
 - Calendar page: Vite + TypeScript, plain CSS grid, no calendar library
-- Fetch and parse: Node's built-in `fetch` plus Cheerio; Leek Duck event cards and raid-boss pages are parsed in M1
+- Fetch and parse: Node's built-in `fetch` plus Cheerio; Leek Duck event cards and raid-boss pages are parsed in M1, and Pokémon GO Hub RSS event posts are parsed in M7
 - Tests: Vitest, run against saved sample pages in `test/fixtures/`
 - Formatting and checks: Prettier, `tsc --noEmit`
 - Dates: `@js-temporal/polyfill` for consistent Temporal date/time handling
@@ -22,9 +22,9 @@ A scheduled **data job** fetches and normalizes each source and writes `data/eve
 flowchart LR
   subgraph Job["Data job (TypeScript)"]
     S1["sources/leekduck.ts<br/>fetch + parse"]
-    S2["sources/... (later)"]
+    S2["sources/pokemon-go-hub.ts<br/>fetch + parse"]
     N["normalize"]
-    M["merge + de-dupe (later)"]
+    M["merge + de-dupe"]
     S1 --> N
     S2 --> N
     N --> M
@@ -40,7 +40,7 @@ flowchart LR
 
 - **Source module** (one per source): fetches pages and parses them into the common format. Isolated, so adding or fixing one never touches another (NFR-9).
 - **Normalizer:** validates every item against the common format and drops or flags malformed ones.
-- **Merger (Should, FR-8/FR-9):** combines items across sources and de-duplicates the same event, keeping every source link. Until the second source exists, this passes items through unchanged.
+- **Merger (FR-8/FR-9):** combines items across sources and de-duplicates the same event, keeping every source link. A duplicate is matched only when normalized titles are equal, date ranges overlap, and `timeKind` matches; otherwise items remain separate.
 - **Refresh script:** runs sources, writes `events.json` and `status.json`. If a source fails, its previous items are kept and the failure is recorded (NFR-3, NFR-10).
 - **Local server:** serves the page and data and exposes a Refresh endpoint (FR-7).
 - **Calendar page:** month grid, type filters, source links, and the day panel.
@@ -74,7 +74,7 @@ pogo-calendar/
   AGENTS.md
   src/sources/        one file per source (fetch + parse)
   src/normalize.ts    common format and validation
-  src/merge.ts        merge + de-dupe (post-MVP)
+  src/merge.ts        merge + de-dupe
   src/refresh.ts      runs the job, writes data/
   src/server.ts       local server + Refresh endpoint
   web/                the calendar page (Vite)

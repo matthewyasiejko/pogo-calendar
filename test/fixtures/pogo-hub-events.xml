@@ -1,0 +1,308 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:ns0="http://www.w3.org/2005/Atom" xmlns:ns1="http://purl.org/rss/1.0/modules/syndication/" xmlns:ns2="com-wordpress:feed-additions:1" xmlns:ns4="http://purl.org/rss/1.0/modules/content/" version="2.0">
+
+<channel>
+	<title>Pokémon GO Hub</title>
+	<ns0:link href="https://pokemongohub.net/feed/" rel="self" type="application/rss+xml" />
+	<link>https://pokemongohub.net/</link>
+	<description>Latest Pokémon GO News, Guides and Events</description>
+	<lastBuildDate>Mon, 28 Dec 2026 15:24:11 +0000</lastBuildDate>
+	<language>en-US</language>
+	<ns1:updatePeriod>
+	hourly	</ns1:updatePeriod>
+	<ns1:updateFrequency>
+	1	</ns1:updateFrequency>
+	<generator>https://wordpress.org/?v=7.2</generator>
+
+<image>
+	<url>https://pokemongohub.net/wp-content/uploads/2020/11/cropped-favicon-g0-hub-32x32.png</url>
+	<title>Pokémon GO Hub</title>
+	<link>https://pokemongohub.net/</link>
+	<width>32</width>
+	<height>32</height>
+</image> 
+<ns2:site>143177188</ns2:site>	<item>
+		<title>Pokémon GO Chingling Hatch Day (December 2026)</title>
+		<link>https://pokemongohub.net/post/event/pokemon-go-chingling-hatch-day-december-2026/</link>
+		
+		<dc:creator>kittypokemonsalot</dc:creator>
+		<pubDate>Sat, 26 Dec 2026 07:00:52 +0000</pubDate>
+				<category>Events</category>
+		<category>chimecho</category>
+		<category>chingling</category>
+		<category>chingling hatch day</category>
+		<category>shiny chingling</category>
+		<guid isPermaLink="false">https://pokemongohub.net/?p=147181</guid>
+
+					<description>&lt;p&gt;Chingling Hatch Day takes place in Pokémon GO on Saturday, December 26, 2026, from 11:00 a.m. to 5:00 p.m. local time. Chingling will hatch more frequently from 2 km Eggs collected during the event, with boosted Shiny odds, double Hatch Candy, and half Egg Hatch Distance. (*) These bonuses do not stack with bonuses from [&amp;#8230;]&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://pokemongohub.net/post/event/pokemon-go-chingling-hatch-day-december-2026/"&gt;Pokémon GO Chingling Hatch Day (December 2026)&lt;/a&gt; appeared first on &lt;a href="https://pokemongohub.net"&gt;Pokémon GO Hub&lt;/a&gt;.&lt;/p&gt;
+</description>
+										<ns4:encoded>&lt;p&gt;&lt;strong&gt;Chingling Hatch Day&lt;/strong&gt; takes place in Pokémon GO on Saturday, December 26, 2026, from 11:00 a.m. to 5:00 p.m. local time. Chingling will hatch more frequently from &lt;strong&gt;2 km Eggs&lt;/strong&gt; collected during the event, with boosted Shiny odds, double Hatch Candy, and half Egg Hatch Distance.&lt;/p&gt;
+&lt;h2&gt;&lt;span class="with-icon"&gt;    &lt;span class="go-icon" style="--tint: ;"&gt;
+        &lt;img decoding="async" src="https://db.pokemongohub.net/images/icons/QuestIconProfessor.png" alt="Professor Willow icon" loading="lazy" style="width: 36px; height: 36px;" /&gt;
+    &lt;/span&gt; &lt;span&gt;Event Bonuses&lt;/span&gt;&lt;/span&gt;&lt;/h2&gt;
+&lt;div class="hub-list"&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;div class="bonus-card"&gt;
+      &lt;span class="go-icon" style="--tint: ;"&gt;
+        &lt;img decoding="async" src="https://db.pokemongohub.net/images/items/egg-2.png" alt="2km Egg icon" loading="lazy" style="width: 48px; height: 48px;" /&gt;
+    &lt;/span&gt;
+  &lt;span&gt;2× Candy from hatching Eggs*&lt;/span&gt;
+&lt;/div&gt;&lt;/li&gt;
+&lt;li&gt;&lt;div class="bonus-card"&gt;
+      &lt;span class="go-icon" style="--tint: ;"&gt;
+        &lt;img decoding="async" src="https://db.pokemongohub.net/images/icons/green-walking.png" alt="Walk icon" loading="lazy" style="width: 48px; height: 48px;" /&gt;
+    &lt;/span&gt;
+  &lt;span&gt;1/2 Egg Hatch Distance*&lt;/span&gt;
+&lt;/div&gt;&lt;/li&gt;
+&lt;li&gt;&lt;div class="bonus-card"&gt;
+      &lt;span class="go-icon" style="--tint: ;"&gt;
+        &lt;img decoding="async" src="https://db.pokemongohub.net/images/icons/shiny.png" alt="Shiny icon" loading="lazy" style="width: 48px; height: 48px;" /&gt;
+    &lt;/span&gt;
+  &lt;span&gt;Increased chance of hatching Shiny Chingling&lt;/span&gt;
+&lt;/div&gt;&lt;/li&gt;
+&lt;li&gt;&lt;div class="bonus-card"&gt;
+      &lt;span class="go-icon" style="--tint: ;"&gt;
+        &lt;img decoding="async" src="https://db.pokemongohub.net/images/items/egg-2.png" alt="2km Egg icon" loading="lazy" style="width: 48px; height: 48px;" /&gt;
+    &lt;/span&gt;
+  &lt;span&gt;Increased chance of receiving 2 km Eggs from spinning PokéStops&lt;/span&gt;
+&lt;/div&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/div&gt;
+&lt;p&gt;&lt;em&gt;(*) These bonuses do not stack with bonuses from other Pokémon GO events or GO Passes.&lt;/em&gt;&lt;/p&gt;
+&lt;h3&gt;How to prepare for Chingling Hatch Day&lt;/h3&gt;
+&lt;p&gt;If your Egg storage is full, use the half Hatch Distance bonus from &lt;a href="https://pokemongohub.net/post/event/pokemon-go-winter-holiday-2026/"&gt;Winter Holiday&lt;/a&gt; to hatch a few Eggs before Saturday. Once you have room, wait until &lt;strong&gt;11:00 a.m. on December 26&lt;/strong&gt; to spin PokéStops so you don’t fill those slots again before the event starts.&lt;/p&gt;
+&lt;p&gt;Only 2 km Eggs you collect during Hatch Day have the boosted chance of hatching Shiny Chingling. In a regular Incubator, each one takes &lt;strong&gt;1 km&lt;/strong&gt; to hatch during the event, or 0.5 km with the paid ticket.&lt;/p&gt;
+&lt;h2&gt;&lt;span style="--tint: #ffdd03;" class="hub-title-with-icon"&gt;&lt;span class="hub-title-text"&gt;Chingling Hatch CP and 100% IVs&lt;/span&gt; &lt;span class="hub-title-icon" aria-hidden="true"&gt;    &lt;span class="flat-icon"&gt;
+      &lt;img decoding="async" src="https://db.pokemongohub.net/images/flat-icons/TodayView_Icon_PokemonEncounter.png" alt="Pokemon Encounter icon" width="32" height="32" loading="lazy" /&gt;
+    &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Chingling&lt;/strong&gt; will hatch more frequently from 2 km Eggs collected during the event.&lt;/p&gt;
+&lt;a href="https://db.pokemongohub.net/pokemon/433" target="_blank" class="pokemon-link-renderer shiny    large   sprite-mode"&gt;
+    &lt;span class="image-wrap" style="--tint: var(--type-psychic); --tint-raw: var(--type-psychic-raw);"&gt;
+        &lt;img decoding="async" src="https://db.pokemongohub.net/images/pokemon/433.webp" alt="Sprite of Chingling" title="Open GO Hub DB page for Chingling" width="80" height="80" loading="lazy" /&gt;
+    &lt;/span&gt;
+    &lt;span class="content"&gt;
+        &lt;span class="name"&gt;Chingling&lt;/span&gt;
+        
+    &lt;/span&gt;
+&lt;/a&gt;
+&lt;p&gt;Chingling hatches at 530 to 574 CP. A &lt;strong&gt;574 CP Chingling&lt;/strong&gt; has perfect IVs (15/15/15).&lt;/p&gt;
+&lt;h3&gt;Shiny Chingling and Chimecho&lt;/h3&gt;
+&lt;p&gt;Chingling hatched from 2 km Eggs collected during the event will have an increased chance of being Shiny. It takes 50 Chingling Candy to evolve Chingling into Chimecho. In the future there is also Mega Chimecho, but it is not currently available in Pokémon GO.&lt;/p&gt;
+&lt;div class="hub-pokemon-list"&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://db.pokemongohub.net/pokemon/433" target="_blank" class="pokemon-link-renderer shiny    large   sprite-mode"&gt;
+    &lt;span class="image-wrap" style="--tint: var(--type-psychic); --tint-raw: var(--type-psychic-raw);"&gt;
+        &lt;img decoding="async" src="https://db.pokemongohub.net/images/pokemon/shiny/433.webp" alt="Shiny sprite of Chingling" title="Open GO Hub DB page for Chingling" width="80" height="80" loading="lazy" /&gt;
+    &lt;/span&gt;
+    &lt;span class="content"&gt;
+        &lt;span class="name"&gt;Chingling&lt;/span&gt;
+        
+    &lt;/span&gt;
+&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://db.pokemongohub.net/pokemon/358" target="_blank" class="pokemon-link-renderer shiny    large   sprite-mode"&gt;
+    &lt;span class="image-wrap" style="--tint: var(--type-psychic); --tint-raw: var(--type-psychic-raw);"&gt;
+        &lt;img decoding="async" src="https://db.pokemongohub.net/images/pokemon/shiny/358.webp" alt="Shiny sprite of Chimecho" title="Open GO Hub DB page for Chimecho" width="80" height="80" loading="lazy" /&gt;
+    &lt;/span&gt;
+    &lt;span class="content"&gt;
+        &lt;span class="name"&gt;Chimecho&lt;/span&gt;
+        
+    &lt;/span&gt;
+&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://db.pokemongohub.net/pokemon/358-Mega" target="_blank" class="pokemon-link-renderer     large   sprite-mode"&gt;
+    &lt;span class="image-wrap" style="--tint: var(--type-psychic); --tint-raw: var(--type-psychic-raw);"&gt;
+        &lt;img decoding="async" src="https://db.pokemongohub.net/images/pokemon/358-mega.webp" alt="Sprite of Mega Chimecho" title="Open GO Hub DB page for Mega Chimecho" width="80" height="80" loading="lazy" /&gt;
+    &lt;/span&gt;
+    &lt;span class="content"&gt;
+        &lt;span class="name"&gt;Mega Chimecho&lt;/span&gt;
+        
+    &lt;/span&gt;
+&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/div&gt;
+&lt;h2&gt;&lt;span style="--tint: #ffdd03;" class="hub-title-with-icon"&gt;&lt;span class="hub-title-text"&gt;Free Timed Research&lt;/span&gt; &lt;span class="hub-title-icon" aria-hidden="true"&gt;    &lt;span class="flat-icon"&gt;
+      &lt;img decoding="async" src="https://db.pokemongohub.net/images/flat-icons/TodayView_Icon_Research.png" alt="Research icon" width="32" height="32" loading="lazy" /&gt;
+    &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/h2&gt;
+&lt;p&gt;Event-exclusive Timed Research awarding an Incubator and 5,000 XP will be available at no cost.&lt;/p&gt;
+&lt;h3&gt;Chingling Hatch Day Timed Research&lt;/h3&gt;
+&lt;div class="hub-scrollable hub-responsive-table minimal padding-lg"&gt;
+&lt;table&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;th&gt;Task&lt;/th&gt;
+&lt;th&gt;Reward&lt;/th&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Hatch an Egg&lt;/td&gt;
+&lt;td&gt;&lt;span class="poke-item chip "&gt;
+    &lt;span class="image-wrap"&gt;
+        &lt;img decoding="async" src="https://db.pokemongohub.net/images/items/xp.png" alt="XP icon" width="56" height="64" loading="lazy" /&gt;
+        &lt;span class="amount"&gt;
+            &lt;span&gt;5000&lt;/span&gt;&lt;span class="multiplier"&gt;×&lt;/span&gt;
+        &lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class="content"&gt;
+        &lt;span class="modifier"&gt;&lt;/span&gt;
+        &lt;span class="name"&gt;XP&lt;/span&gt;
+    &lt;/span&gt;
+&lt;/span&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;th&gt;Completion rewards&lt;/th&gt;
+&lt;td&gt;&lt;a class="poke-item chip " href="https://db.pokemongohub.net/items/incubator"&gt;
+    &lt;span class="image-wrap"&gt;
+        &lt;img decoding="async" src="https://db.pokemongohub.net/images/items/incubator.png" alt="" width="56" height="64" loading="lazy" /&gt;
+        &lt;span class="amount"&gt;
+            &lt;span&gt;1&lt;/span&gt;&lt;span class="multiplier"&gt;×&lt;/span&gt;
+        &lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class="content"&gt;
+        &lt;span class="modifier"&gt;&lt;/span&gt;
+        &lt;span class="name"&gt;Incubator&lt;/span&gt;
+    &lt;/span&gt;
+&lt;/a&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;/div&gt;
+&lt;div class="hub-colored-section" style="background: aliceblue; color: #111;"&gt;
+&lt;h3&gt;&lt;span class="with-icon"&gt;    &lt;span class="go-icon" style="--tint: ;"&gt;
+        &lt;img decoding="async" src="https://db.pokemongohub.net/images/icons/QuestIconProfessor.png" alt="Professor Willow icon" loading="lazy" style="width: 36px; height: 36px;" /&gt;
+    &lt;/span&gt; &lt;span&gt;Note&lt;/span&gt;&lt;/span&gt;&lt;/h3&gt;
+&lt;p&gt;Timed Research expires. All tasks must be completed and rewards claimed before Saturday, December 26, 2026, at 5:00 p.m. local time.&lt;br /&gt;
+&lt;/div&gt;
+&lt;h2&gt;&lt;span style="--tint: #ffdd03;" class="hub-title-with-icon"&gt;&lt;span class="hub-title-text"&gt;Paid Timed Research&lt;/span&gt; &lt;span class="hub-title-icon" aria-hidden="true"&gt;    &lt;span class="flat-icon"&gt;
+      &lt;img decoding="async" src="https://db.pokemongohub.net/images/flat-icons/TodayView_Icon_Research.png" alt="Research icon" width="32" height="32" loading="lazy" /&gt;
+    &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/h2&gt;
+&lt;p&gt;For US$1.99 (or the equivalent pricing tier in your local currency), you can access event-exclusive paid Timed Research. Purchasing the ticket also grants the following bonus during Chingling Hatch Day:&lt;/p&gt;
+&lt;div class="hub-list"&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;div class="bonus-card"&gt;
+      &lt;span class="go-icon" style="--tint: ;"&gt;
+        &lt;img decoding="async" src="https://db.pokemongohub.net/images/icons/green-walking.png" alt="Walk icon" loading="lazy" style="width: 48px; height: 48px;" /&gt;
+    &lt;/span&gt;
+  &lt;span&gt;1/4 Egg Hatch Distance*&lt;/span&gt;
+&lt;/div&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/div&gt;
+&lt;p&gt;&lt;em&gt;(*) This bonus does not stack with bonuses from other Pokémon GO events or GO Passes.&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;The 1/4 Egg Hatch Distance bonus replaces the standard 1/2 Egg Hatch Distance bonus rather than stacking with it.&lt;/p&gt;
+&lt;p&gt;The paid Timed Research challenges you to explore 1 km and earn Stardust, with rewards including a Star Piece, two Super Incubators, XP, and Stardust.&lt;/p&gt;
+&lt;h3&gt;Chingling Hatch Day Premium Timed Research&lt;/h3&gt;
+&lt;div class="hub-scrollable hub-responsive-table minimal padding-lg"&gt;
+&lt;table&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;th&gt;Task&lt;/th&gt;
+&lt;th&gt;Reward&lt;/th&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Explore 1 km&lt;/td&gt;
+&lt;td&gt;&lt;a class="poke-item chip " href="https://db.pokemongohub.net/items/star-piece"&gt;
+    &lt;span class="image-wrap"&gt;
+        &lt;img decoding="async" src="https://db.pokemongohub.net/images/items/starpiece.png" alt="" width="56" height="64" loading="lazy" /&gt;
+        &lt;span class="amount"&gt;
+            &lt;span&gt;1&lt;/span&gt;&lt;span class="multiplier"&gt;×&lt;/span&gt;
+        &lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class="content"&gt;
+        &lt;span class="modifier"&gt;&lt;/span&gt;
+        &lt;span class="name"&gt;Star Piece&lt;/span&gt;
+    &lt;/span&gt;
+&lt;/a&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Earn 2,000 Stardust&lt;/td&gt;
+&lt;td&gt;&lt;a class="poke-item chip " href="https://db.pokemongohub.net/items/super-incubator"&gt;
+    &lt;span class="image-wrap"&gt;
+        &lt;img decoding="async" src="https://db.pokemongohub.net/images/items/super-incubator.png" alt="" width="56" height="64" loading="lazy" /&gt;
+        &lt;span class="amount"&gt;
+            &lt;span&gt;1&lt;/span&gt;&lt;span class="multiplier"&gt;×&lt;/span&gt;
+        &lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class="content"&gt;
+        &lt;span class="modifier"&gt;&lt;/span&gt;
+        &lt;span class="name"&gt;Super Incubator&lt;/span&gt;
+    &lt;/span&gt;
+&lt;/a&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Earn 4,000 Stardust&lt;/td&gt;
+&lt;td&gt;&lt;span class="poke-item chip "&gt;
+    &lt;span class="image-wrap"&gt;
+        &lt;img decoding="async" src="https://db.pokemongohub.net/images/items/xp.png" alt="XP icon" width="56" height="64" loading="lazy" /&gt;
+        &lt;span class="amount"&gt;
+            &lt;span&gt;5000&lt;/span&gt;&lt;span class="multiplier"&gt;×&lt;/span&gt;
+        &lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class="content"&gt;
+        &lt;span class="modifier"&gt;&lt;/span&gt;
+        &lt;span class="name"&gt;XP&lt;/span&gt;
+    &lt;/span&gt;
+&lt;/span&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;th&gt;Completion rewards&lt;/th&gt;
+&lt;td&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a class="poke-item chip " href="https://db.pokemongohub.net/items/super-incubator"&gt;
+    &lt;span class="image-wrap"&gt;
+        &lt;img decoding="async" src="https://db.pokemongohub.net/images/items/super-incubator.png" alt="" width="56" height="64" loading="lazy" /&gt;
+        &lt;span class="amount"&gt;
+            &lt;span&gt;1&lt;/span&gt;&lt;span class="multiplier"&gt;×&lt;/span&gt;
+        &lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class="content"&gt;
+        &lt;span class="modifier"&gt;&lt;/span&gt;
+        &lt;span class="name"&gt;Super Incubator&lt;/span&gt;
+    &lt;/span&gt;
+&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;span class="poke-item chip "&gt;
+    &lt;span class="image-wrap"&gt;
+        &lt;img decoding="async" src="https://db.pokemongohub.net/images/items/xp.png" alt="XP icon" width="56" height="64" loading="lazy" /&gt;
+        &lt;span class="amount"&gt;
+            &lt;span&gt;5000&lt;/span&gt;&lt;span class="multiplier"&gt;×&lt;/span&gt;
+        &lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class="content"&gt;
+        &lt;span class="modifier"&gt;&lt;/span&gt;
+        &lt;span class="name"&gt;XP&lt;/span&gt;
+    &lt;/span&gt;
+&lt;/span&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class="poke-item chip " href="https://db.pokemongohub.net/items/stardust"&gt;
+    &lt;span class="image-wrap"&gt;
+        &lt;img decoding="async" src="https://db.pokemongohub.net/images/items/stardust.png" alt="" width="56" height="64" loading="lazy" /&gt;
+        &lt;span class="amount"&gt;
+            &lt;span&gt;5000&lt;/span&gt;&lt;span class="multiplier"&gt;×&lt;/span&gt;
+        &lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class="content"&gt;
+        &lt;span class="modifier"&gt;&lt;/span&gt;
+        &lt;span class="name"&gt;Stardust&lt;/span&gt;
+    &lt;/span&gt;
+&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;/div&gt;
+&lt;div class="hub-colored-section" style="background: aliceblue; color: #111;"&gt;
+&lt;h3&gt;&lt;span class="with-icon"&gt;    &lt;span class="go-icon" style="--tint: ;"&gt;
+        &lt;img decoding="async" src="https://db.pokemongohub.net/images/icons/QuestIconProfessor.png" alt="Professor Willow icon" loading="lazy" style="width: 36px; height: 36px;" /&gt;
+    &lt;/span&gt; &lt;span&gt;Note&lt;/span&gt;&lt;/span&gt;&lt;/h3&gt;
+&lt;p&gt;The paid Timed Research expires. All tasks must be completed and rewards claimed before Saturday, December 26, 2026, at 5:00 p.m. local time.&lt;/p&gt;
+&lt;p&gt;Ticket availability may vary by region.&lt;br /&gt;
+&lt;/div&gt;
+&lt;h2&gt;&lt;span style="--tint: #ffdd03;" class="hub-title-with-icon"&gt;&lt;span class="hub-title-text"&gt;Infographic&lt;/span&gt; &lt;span class="hub-title-icon" aria-hidden="true"&gt;    &lt;span class="flat-icon"&gt;
+      &lt;img decoding="async" src="https://db.pokemongohub.net/images/flat-icons/TodayView_Icon_Event.png" alt="Event icon" width="32" height="32" loading="lazy" /&gt;
+    &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/h2&gt;
+&lt;p&gt;&lt;img loading="lazy" decoding="async" class="alignnone size-full wp-image-147633" src="https://pokemongohub.net/wp-content/uploads/2026/12/Chingling-Hatch-Day-GH-small.png" alt="" width="1742" height="1742" srcset="https://pokemongohub.net/wp-content/uploads/2026/12/Chingling-Hatch-Day-GH-small.png 1742w, https://pokemongohub.net/wp-content/uploads/2026/12/Chingling-Hatch-Day-GH-small-300x300.png 300w, https://pokemongohub.net/wp-content/uploads/2026/12/Chingling-Hatch-Day-GH-small-1024x1024.png 1024w, https://pokemongohub.net/wp-content/uploads/2026/12/Chingling-Hatch-Day-GH-small-150x150.png 150w, https://pokemongohub.net/wp-content/uploads/2026/12/Chingling-Hatch-Day-GH-small-768x768.png 768w, https://pokemongohub.net/wp-content/uploads/2026/12/Chingling-Hatch-Day-GH-small-1536x1536.png 1536w, https://pokemongohub.net/wp-content/uploads/2026/12/Chingling-Hatch-Day-GH-small-420x420.png 420w, https://pokemongohub.net/wp-content/uploads/2026/12/Chingling-Hatch-Day-GH-small-696x696.png 696w, https://pokemongohub.net/wp-content/uploads/2026/12/Chingling-Hatch-Day-GH-small-1068x1068.png 1068w, https://pokemongohub.net/wp-content/uploads/2026/12/Chingling-Hatch-Day-GH-small-24x24.png 24w, https://pokemongohub.net/wp-content/uploads/2026/12/Chingling-Hatch-Day-GH-small-48x48.png 48w, https://pokemongohub.net/wp-content/uploads/2026/12/Chingling-Hatch-Day-GH-small-96x96.png 96w" sizes="auto, (max-width: 1742px) 100vw, 1742px" /&gt;&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://pokemongohub.net/post/event/pokemon-go-chingling-hatch-day-december-2026/"&gt;Pokémon GO Chingling Hatch Day (December 2026)&lt;/a&gt; appeared first on &lt;a href="https://pokemongohub.net"&gt;Pokémon GO Hub&lt;/a&gt;.&lt;/p&gt;
+</ns4:encoded>
+					
+		
+		
+		<ns2:post-id>147181</ns2:post-id>	</item>
+		</channel>
+</rss>

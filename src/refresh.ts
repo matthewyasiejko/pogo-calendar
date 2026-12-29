@@ -2,7 +2,12 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import { resolve, join } from "node:path";
 import { normalizeItems, type CalendarItem, type RawItem } from "./normalize";
+import { mergeItems } from "./merge";
 import { fetchLeekDuck, type FetchOptions } from "./sources/leekduck";
+import {
+  fetchPokemonGoHub,
+  type FetchOptions as PokemonGoHubFetchOptions,
+} from "./sources/pokemon-go-hub";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -24,6 +29,9 @@ interface RefreshOptions {
   now?: () => Date;
   force?: boolean;
   fetchItems?: (options: FetchOptions) => Promise<RawItem[]>;
+  fetchPokemonGoHubItems?: (
+    options: PokemonGoHubFetchOptions,
+  ) => Promise<RawItem[]>;
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -42,6 +50,15 @@ async function readEvents(path: string): Promise<CalendarItem[]> {
   const items: unknown = JSON.parse(contents);
   if (!Array.isArray(items)) throw new Error(`Expected an array in ${path}`);
   return items as CalendarItem[];
+}
+
+function itemsForSource(
+  items: CalendarItem[],
+  sourceName: string,
+): CalendarItem[] {
+  return items.filter((item) =>
+    item.sources.some((source) => source.name === sourceName),
+  );
 }
 
 export async function readRefreshStatus(
@@ -122,47 +139,72 @@ export async function runRefresh(
 
   const items = await readEvents(eventsPath);
   const previousStatus = await readRefreshStatus(statusPath);
-  const previousSourceStatus = previousStatus?.sources.leekduck;
-  let updatedItems = items;
-  let sourceStatus: SourceStatus;
 
-  try {
-    const rawItems = await (options.fetchItems ?? fetchLeekDuck)({
+  const sourceConfigs = [
+    {
+      name: "leekduck",
+      displayName: "Leek Duck",
       cacheDir,
-      force: options.force ?? process.env.FORCE_REFRESH === "1",
-      delayMs: 250,
-    });
-    updatedItems = normalizeItems(rawItems);
-    const timestamp = now().toISOString();
-    sourceStatus = {
-      success: true,
-      itemCount: updatedItems.length,
-      lastSuccess: timestamp,
-      error: null,
-    };
-  } catch (error) {
-    sourceStatus = {
-      success: false,
-      itemCount: items.length,
-      lastSuccess:
-        previousSourceStatus?.lastSuccess ??
-        (previousSourceStatus?.success
-          ? (previousStatus?.lastRun ?? null)
-          : null),
-      error: error instanceof Error ? error.message : String(error),
-    };
+      fetchItems: options.fetchItems ?? fetchLeekDuck,
+    },
+    {
+      name: "pokemon-go-hub",
+      displayName: "Pokémon GO Hub",
+      cacheDir: join(dataDir, "cache", "pokemon-go-hub"),
+      fetchItems: options.fetchPokemonGoHubItems ?? fetchPokemonGoHub,
+    },
+  ];
+
+  const refreshedGroups: CalendarItem[][] = [];
+  const sources: Record<string, SourceStatus> = {};
+
+  for (const source of sourceConfigs) {
+    const previousSourceStatus = previousStatus?.sources[source.name];
+    try {
+      await mkdir(source.cacheDir, { recursive: true });
+      const rawItems = await source.fetchItems({
+        cacheDir: source.cacheDir,
+        force: options.force ?? process.env.FORCE_REFRESH === "1",
+        delayMs: 250,
+      });
+      const normalizedItems = normalizeItems(rawItems);
+      refreshedGroups.push(normalizedItems);
+      sources[source.name] = {
+        success: true,
+        itemCount: normalizedItems.length,
+        lastSuccess: now().toISOString(),
+        error: null,
+      };
+    } catch (error) {
+      const previousItems = itemsForSource(items, source.displayName);
+      refreshedGroups.push(previousItems);
+      sources[source.name] = {
+        success: false,
+        itemCount: previousItems.length,
+        lastSuccess:
+          previousSourceStatus?.lastSuccess ??
+          (previousSourceStatus?.success
+            ? (previousStatus?.lastRun ?? null)
+            : null),
+        error: error instanceof Error ? error.message : String(error),
+      };
+    }
   }
 
   const status: RefreshStatus = {
     lastRun: now().toISOString(),
-    sources: { leekduck: sourceStatus },
+    sources,
   };
+  const updatedItems = mergeItems(refreshedGroups);
 
   await writeFile(eventsPath, `${JSON.stringify(updatedItems, null, 2)}\n`);
   await writeFile(statusPath, `${JSON.stringify(status, null, 2)}\n`);
-  console.log(
-    `leekduck: ${sourceStatus.success ? "success" : "failure"}, ${sourceStatus.itemCount} items${sourceStatus.error ? `, ${sourceStatus.error}` : ""}`,
-  );
+  for (const source of sourceConfigs) {
+    const sourceStatus = sources[source.name];
+    console.log(
+      `${source.name}: ${sourceStatus.success ? "success" : "failure"}, ${sourceStatus.itemCount} items${sourceStatus.error ? `, ${sourceStatus.error}` : ""}`,
+    );
+  }
   return status;
 }
 

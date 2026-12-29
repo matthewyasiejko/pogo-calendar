@@ -112,16 +112,17 @@
   3. Break one source on purpose. The other keeps working, with a warning for the broken one.
   4. Deploy check: the hosted data includes both sources after the next refresh.
 - Commit point: tag `m7-done`
+- M7 deviations/completion: Pokémon GO Hub was selected as the second source. Its RSS feed is parsed by an isolated source module with a saved fixture; robots.txt allows normal crawling except `/wp-admin/`, and no dedicated terms page was found. Refresh now fetches both sources independently, keeps previous items for a failed source, and merges/deduplicates items. Matching uses normalized titles and overlapping date ranges, with the same `timeKind`; near-duplicates and non-overlapping dates remain separate. Automated tests and real refresh passed. The real refresh returned 68 Leek Duck items and 4 Hub items, with no overlapping event available for the live duplicate check.
 
 ## Status
 
-| Milestone                          | Status      | Tag     | Notes                                                                            |
-| ---------------------------------- | ----------- | ------- | -------------------------------------------------------------------------------- |
-| M0 Walking skeleton                | Complete    | m0-done | Deployed via GitHub Pages Actions; workflow explicitly enables Pages             |
-| M1 Leek Duck to a plain list       | Complete    | m1-done | Dated Leek Duck list, raid bosses, refresh, fixtures, and hosted data            |
-| M2 Month calendar                  | Complete    | m2-done | Visual month grid, month switch, day expansion, and responsive layout            |
-| M3 Filters                         | Complete    | m3-done | Type filters, reset, derived controls, and whole-grid filtering                  |
-| M4 Day detail                      | Complete    | m4-done | Three-item previews, responsive day detail, and filter-aware panel               |
-| M5 Refresh and reliability (local) | Complete    | m5-done | Local server, daily refresh, failure handling, and status                        |
-| M6 Hosted refresh                  | Complete    | m6-done | Hosted probe passed; workflow, phone instructions, and deployment dispatch added |
-| M7 Second source and merging       | Not started | m7-done |                                                                                  |
+| Milestone                          | Status   | Tag     | Notes                                                                                   |
+| ---------------------------------- | -------- | ------- | --------------------------------------------------------------------------------------- |
+| M0 Walking skeleton                | Complete | m0-done | Deployed via GitHub Pages Actions; workflow explicitly enables Pages                    |
+| M1 Leek Duck to a plain list       | Complete | m1-done | Dated Leek Duck list, raid bosses, refresh, fixtures, and hosted data                   |
+| M2 Month calendar                  | Complete | m2-done | Visual month grid, month switch, day expansion, and responsive layout                   |
+| M3 Filters                         | Complete | m3-done | Type filters, reset, derived controls, and whole-grid filtering                         |
+| M4 Day detail                      | Complete | m4-done | Three-item previews, responsive day detail, and filter-aware panel                      |
+| M5 Refresh and reliability (local) | Complete | m5-done | Local server, daily refresh, failure handling, and status                               |
+| M6 Hosted refresh                  | Complete | m6-done | Hosted probe passed; workflow, phone instructions, and deployment dispatch added        |
+| M7 Second source and merging       | Complete | m7-done | Two isolated sources, RSS parsing, merge/deduplication, source links, failure isolation |

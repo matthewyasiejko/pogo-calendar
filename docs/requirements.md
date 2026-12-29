@@ -14,8 +14,8 @@
 
 ### Should (right after the MVP)
 
-- FR-8: The system pulls from additional sources (such as Pokémon GO news sites) and merges them into one consolidated list.
-- FR-9: Duplicate items describing the same event across sources are combined into one entry, keeping links to every source.
+- FR-8: The system pulls from additional sources (such as Pokémon GO news sites) and merges them into one consolidated list. Pokémon GO Hub is the second source.
+- FR-9: Duplicate items describing the same event across sources are combined into one entry, keeping links to every source. M7 uses normalized-title equality, overlapping dates, and matching `timeKind`.
 
 ### Could
 
@@ -44,6 +44,6 @@
 
 ## Open questions
 
-- Which additional sources beyond Leek Duck are worth including (for FR-8)?
-- Do the sources' terms allow this kind of fetching? (Check per source before building.)
+- Which additional sources beyond Leek Duck and Pokémon GO Hub are worth including (for FR-8)?
+- Do the sources' terms allow this kind of fetching? (Check per source before building.) Pokémon GO Hub's robots.txt allows normal crawling except `/wp-admin/`; no dedicated terms page was found.
 - Will Leek Duck respond to requests from GitHub's servers? (Test at the start of M6.) Confirmed by the hosted M6 probe.
