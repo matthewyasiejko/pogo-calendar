@@ -238,34 +238,6 @@
     ]
   },
   {
-    "id": "leekduck:raid-boss:lugia",
-    "title": "Lugia",
-    "type": "raid boss",
-    "timeKind": "local",
-    "start": "2026-12-23T06:00:00",
-    "end": "2026-12-29T22:00:00",
-    "sources": [
-      {
-        "name": "Leek Duck",
-        "url": "https://leekduck.com/raid-bosses/"
-      }
-    ]
-  },
-  {
-    "id": "leekduck:raid-boss:mega-glalie",
-    "title": "Mega Glalie",
-    "type": "raid boss",
-    "timeKind": "local",
-    "start": "2026-12-23T06:00:00",
-    "end": "2026-12-29T22:00:00",
-    "sources": [
-      {
-        "name": "Leek Duck",
-        "url": "https://leekduck.com/raid-bosses/"
-      }
-    ]
-  },
-  {
     "id": "leekduck:holiday-gift-timed-research",
     "title": "Holiday Gift Timed Research",
     "type": "other",
@@ -332,6 +304,118 @@
       {
         "name": "Leek Duck",
         "url": "https://leekduck.com/events/new-years-2027/"
+      }
+    ]
+  },
+  {
+    "id": "leekduck:raid-boss:party-top-hat-pikachu",
+    "title": "Party Top Hat Pikachu",
+    "type": "raid boss",
+    "timeKind": "local",
+    "start": "2026-12-29T10:00:00",
+    "end": "2026-12-30T06:00:00",
+    "sources": [
+      {
+        "name": "Leek Duck",
+        "url": "https://leekduck.com/raid-bosses/"
+      }
+    ]
+  },
+  {
+    "id": "leekduck:raid-boss:jigglypuff-wearing-a-ribbon",
+    "title": "Jigglypuff wearing a ribbon",
+    "type": "raid boss",
+    "timeKind": "local",
+    "start": "2026-12-29T10:00:00",
+    "end": "2026-12-30T06:00:00",
+    "sources": [
+      {
+        "name": "Leek Duck",
+        "url": "https://leekduck.com/raid-bosses/"
+      }
+    ]
+  },
+  {
+    "id": "leekduck:raid-boss:hoothoot-wearing-a-new-year-s-outfit",
+    "title": "Hoothoot wearing a New Year's outfit",
+    "type": "raid boss",
+    "timeKind": "local",
+    "start": "2026-12-29T10:00:00",
+    "end": "2026-12-30T06:00:00",
+    "sources": [
+      {
+        "name": "Leek Duck",
+        "url": "https://leekduck.com/raid-bosses/"
+      }
+    ]
+  },
+  {
+    "id": "leekduck:raid-boss:alolan-raichu",
+    "title": "Alolan Raichu",
+    "type": "raid boss",
+    "timeKind": "local",
+    "start": "2026-12-29T10:00:00",
+    "end": "2026-12-30T06:00:00",
+    "sources": [
+      {
+        "name": "Leek Duck",
+        "url": "https://leekduck.com/raid-bosses/"
+      }
+    ]
+  },
+  {
+    "id": "leekduck:raid-boss:primeape",
+    "title": "Primeape",
+    "type": "raid boss",
+    "timeKind": "local",
+    "start": "2026-12-29T10:00:00",
+    "end": "2026-12-30T06:00:00",
+    "sources": [
+      {
+        "name": "Leek Duck",
+        "url": "https://leekduck.com/raid-bosses/"
+      }
+    ]
+  },
+  {
+    "id": "leekduck:raid-boss:absol",
+    "title": "Absol",
+    "type": "raid boss",
+    "timeKind": "local",
+    "start": "2026-12-29T10:00:00",
+    "end": "2026-12-30T06:00:00",
+    "sources": [
+      {
+        "name": "Leek Duck",
+        "url": "https://leekduck.com/raid-bosses/"
+      }
+    ]
+  },
+  {
+    "id": "leekduck:raid-boss:lugia",
+    "title": "Lugia",
+    "type": "raid boss",
+    "timeKind": "local",
+    "start": "2026-12-29T10:00:00",
+    "end": "2026-12-30T06:00:00",
+    "sources": [
+      {
+        "name": "Leek Duck",
+        "url": "https://leekduck.com/raid-bosses/"
+      }
+    ]
+  },
+  {
+    "id": "leekduck:raid-boss:mega-glalie",
+    "title": "Mega Glalie",
+    "type": "raid boss",
+    "timeKind": "local",
+    "start": "2026-12-29T10:00:00",
+    "end": "2026-12-30T06:00:00",
+    "sources": [
+      {
+        "name": "Leek Duck",
+        "url": "https://leekduck.com/raid-bosses/"
       }
     ]
   },
