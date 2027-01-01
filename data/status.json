@@ -1,16 +1,16 @@
 {
-  "lastRun": "2026-12-31T14:50:29.049Z",
+  "lastRun": "2027-01-01T04:16:14.944Z",
   "sources": {
     "leekduck": {
       "success": true,
-      "itemCount": 67,
-      "lastSuccess": "2026-12-31T14:50:26.243Z",
+      "itemCount": 63,
+      "lastSuccess": "2027-01-01T04:16:13.597Z",
       "error": null
     },
     "pokemon-go-hub": {
       "success": true,
-      "itemCount": 4,
-      "lastSuccess": "2026-12-31T14:50:29.049Z",
+      "itemCount": 2,
+      "lastSuccess": "2027-01-01T04:16:14.944Z",
       "error": null
     }
   }

@@ -182,76 +182,6 @@
     ]
   },
   {
-    "id": "leekduck:winter-holiday-2026",
-    "title": "Winter Holiday 2026",
-    "type": "event",
-    "timeKind": "local",
-    "start": "2026-12-22T10:00:00",
-    "end": "2026-12-28T20:00:00",
-    "sources": [
-      {
-        "name": "Leek Duck",
-        "url": "https://leekduck.com/events/winter-holiday-2026/"
-      }
-    ]
-  },
-  {
-    "id": "leekduck:gbl-daydream-destinations_master-league-mega-edition_holiday-cup-great-league-edition",
-    "title": "Master League: Mega Edition and Holiday Cup: Great League Edition | Daydream Destinations",
-    "type": "other",
-    "timeKind": "local",
-    "start": "2026-12-22T21:00:00",
-    "end": "2026-12-29T21:00:00",
-    "sources": [
-      {
-        "name": "Leek Duck",
-        "url": "https://leekduck.com/events/gbl-daydream-destinations_master-league-mega-edition_holiday-cup-great-league-edition/"
-      }
-    ]
-  },
-  {
-    "id": "leekduck:lugia-in-5-star-raid-battles-december-2026",
-    "title": "Lugia in 5-star Raid Battles",
-    "type": "other",
-    "timeKind": "local",
-    "start": "2026-12-23T06:00:00",
-    "end": "2026-12-29T22:00:00",
-    "sources": [
-      {
-        "name": "Leek Duck",
-        "url": "https://leekduck.com/events/lugia-in-5-star-raid-battles-december-2026/"
-      }
-    ]
-  },
-  {
-    "id": "leekduck:mega-glalie-in-mega-raids-december-2026",
-    "title": "Mega Glalie in Mega Raids",
-    "type": "other",
-    "timeKind": "local",
-    "start": "2026-12-23T06:00:00",
-    "end": "2026-12-29T22:00:00",
-    "sources": [
-      {
-        "name": "Leek Duck",
-        "url": "https://leekduck.com/events/mega-glalie-in-mega-raids-december-2026/"
-      }
-    ]
-  },
-  {
-    "id": "leekduck:holiday-gift-timed-research",
-    "title": "Holiday Gift Timed Research",
-    "type": "other",
-    "timeKind": "local",
-    "start": "2026-12-25T00:00:00",
-    "end": "2026-12-28T20:00:00",
-    "sources": [
-      {
-        "name": "Leek Duck",
-        "url": "https://leekduck.com/events/holiday-gift-timed-research/"
-      }
-    ]
-  },
-  {
     "id": "pokemon-go-hub:pokemon-go-chingling-hatch-day-december-2026",
     "title": "Pokémon GO Chingling Hatch Day (December 2026)",
     "type": "event",
@@ -280,20 +210,6 @@
     ]
   },
   {
-    "id": "leekduck:max-mondays-2026-12-28",
-    "title": "Dynamax Magikarp during Max Monday",
-    "type": "other",
-    "timeKind": "local",
-    "start": "2026-12-28T06:00:00",
-    "end": "2026-12-28T21:00:00",
-    "sources": [
-      {
-        "name": "Leek Duck",
-        "url": "https://leekduck.com/events/max-mondays-2026-12-28/"
-      }
-    ]
-  },
-  {
     "id": "leekduck:new-years-2027",
     "title": "New Year's 2027",
     "type": "event",
@@ -304,118 +220,6 @@
       {
         "name": "Leek Duck",
         "url": "https://leekduck.com/events/new-years-2027/"
-      }
-    ]
-  },
-  {
-    "id": "leekduck:raid-boss:party-top-hat-pikachu",
-    "title": "Party Top Hat Pikachu",
-    "type": "raid boss",
-    "timeKind": "local",
-    "start": "2026-12-29T10:00:00",
-    "end": "2026-12-30T06:00:00",
-    "sources": [
-      {
-        "name": "Leek Duck",
-        "url": "https://leekduck.com/raid-bosses/"
-      }
-    ]
-  },
-  {
-    "id": "leekduck:raid-boss:jigglypuff-wearing-a-ribbon",
-    "title": "Jigglypuff wearing a ribbon",
-    "type": "raid boss",
-    "timeKind": "local",
-    "start": "2026-12-29T10:00:00",
-    "end": "2026-12-30T06:00:00",
-    "sources": [
-      {
-        "name": "Leek Duck",
-        "url": "https://leekduck.com/raid-bosses/"
-      }
-    ]
-  },
-  {
-    "id": "leekduck:raid-boss:hoothoot-wearing-a-new-year-s-outfit",
-    "title": "Hoothoot wearing a New Year's outfit",
-    "type": "raid boss",
-    "timeKind": "local",
-    "start": "2026-12-29T10:00:00",
-    "end": "2026-12-30T06:00:00",
-    "sources": [
-      {
-        "name": "Leek Duck",
-        "url": "https://leekduck.com/raid-bosses/"
-      }
-    ]
-  },
-  {
-    "id": "leekduck:raid-boss:alolan-raichu",
-    "title": "Alolan Raichu",
-    "type": "raid boss",
-    "timeKind": "local",
-    "start": "2026-12-29T10:00:00",
-    "end": "2026-12-30T06:00:00",
-    "sources": [
-      {
-        "name": "Leek Duck",
-        "url": "https://leekduck.com/raid-bosses/"
-      }
-    ]
-  },
-  {
-    "id": "leekduck:raid-boss:primeape",
-    "title": "Primeape",
-    "type": "raid boss",
-    "timeKind": "local",
-    "start": "2026-12-29T10:00:00",
-    "end": "2026-12-30T06:00:00",
-    "sources": [
-      {
-        "name": "Leek Duck",
-        "url": "https://leekduck.com/raid-bosses/"
-      }
-    ]
-  },
-  {
-    "id": "leekduck:raid-boss:absol",
-    "title": "Absol",
-    "type": "raid boss",
-    "timeKind": "local",
-    "start": "2026-12-29T10:00:00",
-    "end": "2026-12-30T06:00:00",
-    "sources": [
-      {
-        "name": "Leek Duck",
-        "url": "https://leekduck.com/raid-bosses/"
-      }
-    ]
-  },
-  {
-    "id": "leekduck:raid-boss:lugia",
-    "title": "Lugia",
-    "type": "raid boss",
-    "timeKind": "local",
-    "start": "2026-12-29T10:00:00",
-    "end": "2026-12-30T06:00:00",
-    "sources": [
-      {
-        "name": "Leek Duck",
-        "url": "https://leekduck.com/raid-bosses/"
-      }
-    ]
-  },
-  {
-    "id": "leekduck:raid-boss:mega-glalie",
-    "title": "Mega Glalie",
-    "type": "raid boss",
-    "timeKind": "local",
-    "start": "2026-12-29T10:00:00",
-    "end": "2026-12-30T06:00:00",
-    "sources": [
-      {
-        "name": "Leek Duck",
-        "url": "https://leekduck.com/raid-bosses/"
       }
     ]
   },
@@ -458,6 +262,146 @@
       {
         "name": "Leek Duck",
         "url": "https://leekduck.com/events/tornadus-thundurus-landorus-therian-formes-in-5-star-raid-battles-december-2026/"
+      }
+    ]
+  },
+  {
+    "id": "leekduck:raid-boss:party-top-hat-pikachu",
+    "title": "Party Top Hat Pikachu",
+    "type": "raid boss",
+    "timeKind": "local",
+    "start": "2026-12-30T06:00:00",
+    "end": "2027-01-04T20:00:00",
+    "sources": [
+      {
+        "name": "Leek Duck",
+        "url": "https://leekduck.com/raid-bosses/"
+      }
+    ]
+  },
+  {
+    "id": "leekduck:raid-boss:jigglypuff-wearing-a-ribbon",
+    "title": "Jigglypuff wearing a ribbon",
+    "type": "raid boss",
+    "timeKind": "local",
+    "start": "2026-12-30T06:00:00",
+    "end": "2027-01-04T20:00:00",
+    "sources": [
+      {
+        "name": "Leek Duck",
+        "url": "https://leekduck.com/raid-bosses/"
+      }
+    ]
+  },
+  {
+    "id": "leekduck:raid-boss:hoothoot-wearing-a-new-year-s-outfit",
+    "title": "Hoothoot wearing a New Year's outfit",
+    "type": "raid boss",
+    "timeKind": "local",
+    "start": "2026-12-30T06:00:00",
+    "end": "2027-01-04T20:00:00",
+    "sources": [
+      {
+        "name": "Leek Duck",
+        "url": "https://leekduck.com/raid-bosses/"
+      }
+    ]
+  },
+  {
+    "id": "leekduck:raid-boss:galarian-mr-mime",
+    "title": "Galarian Mr. Mime",
+    "type": "raid boss",
+    "timeKind": "local",
+    "start": "2026-12-30T06:00:00",
+    "end": "2027-01-04T20:00:00",
+    "sources": [
+      {
+        "name": "Leek Duck",
+        "url": "https://leekduck.com/raid-bosses/"
+      }
+    ]
+  },
+  {
+    "id": "leekduck:raid-boss:aggron",
+    "title": "Aggron",
+    "type": "raid boss",
+    "timeKind": "local",
+    "start": "2026-12-30T06:00:00",
+    "end": "2027-01-04T20:00:00",
+    "sources": [
+      {
+        "name": "Leek Duck",
+        "url": "https://leekduck.com/raid-bosses/"
+      }
+    ]
+  },
+  {
+    "id": "leekduck:raid-boss:hisuian-avalugg",
+    "title": "Hisuian Avalugg",
+    "type": "raid boss",
+    "timeKind": "local",
+    "start": "2026-12-30T06:00:00",
+    "end": "2027-01-04T20:00:00",
+    "sources": [
+      {
+        "name": "Leek Duck",
+        "url": "https://leekduck.com/raid-bosses/"
+      }
+    ]
+  },
+  {
+    "id": "leekduck:raid-boss:tornadus-therian",
+    "title": "Tornadus (Therian)",
+    "type": "raid boss",
+    "timeKind": "local",
+    "start": "2026-12-30T06:00:00",
+    "end": "2027-01-04T20:00:00",
+    "sources": [
+      {
+        "name": "Leek Duck",
+        "url": "https://leekduck.com/raid-bosses/"
+      }
+    ]
+  },
+  {
+    "id": "leekduck:raid-boss:thundurus-therian",
+    "title": "Thundurus (Therian)",
+    "type": "raid boss",
+    "timeKind": "local",
+    "start": "2026-12-30T06:00:00",
+    "end": "2027-01-04T20:00:00",
+    "sources": [
+      {
+        "name": "Leek Duck",
+        "url": "https://leekduck.com/raid-bosses/"
+      }
+    ]
+  },
+  {
+    "id": "leekduck:raid-boss:landorus-therian",
+    "title": "Landorus (Therian)",
+    "type": "raid boss",
+    "timeKind": "local",
+    "start": "2026-12-30T06:00:00",
+    "end": "2027-01-04T20:00:00",
+    "sources": [
+      {
+        "name": "Leek Duck",
+        "url": "https://leekduck.com/raid-bosses/"
+      }
+    ]
+  },
+  {
+    "id": "leekduck:raid-boss:mega-falinks",
+    "title": "Mega Falinks",
+    "type": "raid boss",
+    "timeKind": "local",
+    "start": "2026-12-30T06:00:00",
+    "end": "2027-01-04T20:00:00",
+    "sources": [
+      {
+        "name": "Leek Duck",
+        "url": "https://leekduck.com/raid-bosses/"
       }
     ]
   },
@@ -630,20 +574,6 @@
     ]
   },
   {
-    "id": "pokemon-go-hub:super-mega-froslass-raid-day",
-    "title": "Super Mega Froslass Raid Day",
-    "type": "raid boss",
-    "timeKind": "local",
-    "start": "2027-01-09T14:00:00",
-    "end": "2027-01-09T17:00:00",
-    "sources": [
-      {
-        "name": "Pokémon GO Hub",
-        "url": "https://pokemongohub.net/post/event/super-mega-froslass-raid-day/"
-      }
-    ]
-  },
-  {
     "id": "leekduck:max-mondays-2027-01-11",
     "title": "Dynamax Slowpoke during Max Monday",
     "type": "other",
@@ -738,20 +668,6 @@
       {
         "name": "Leek Duck",
         "url": "https://leekduck.com/events/january-communityday2027/"
-      }
-    ]
-  },
-  {
-    "id": "pokemon-go-hub:gigantamax-inteleon-special-max-battle-event",
-    "title": "Gigantamax Inteleon Special Max Battle Event (GMT+8 to GMT+14 Only)",
-    "type": "event",
-    "timeKind": "local",
-    "start": "2027-01-17T00:00:00",
-    "end": "2027-01-17T17:00:00",
-    "sources": [
-      {
-        "name": "Pokémon GO Hub",
-        "url": "https://pokemongohub.net/post/event/gigantamax-inteleon-special-max-battle-event/"
       }
     ]
   },
