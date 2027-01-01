@@ -14,20 +14,6 @@
     ]
   },
   {
-    "id": "leekduck:duolingo-timed-research-2026",
-    "title": "Pokémon GO and Duolingo Timed Research",
-    "type": "other",
-    "timeKind": "local",
-    "start": "2026-11-17T01:00:00",
-    "end": "2026-12-31T23:59:00",
-    "sources": [
-      {
-        "name": "Leek Duck",
-        "url": "https://leekduck.com/events/duolingo-timed-research-2026/"
-      }
-    ]
-  },
-  {
     "id": "leekduck:go-pass-december-2026",
     "title": "GO Pass: December",
     "type": "other",
@@ -178,34 +164,6 @@
       {
         "name": "Leek Duck",
         "url": "https://leekduck.com/events/earn-xp-every-day/"
-      }
-    ]
-  },
-  {
-    "id": "pokemon-go-hub:pokemon-go-chingling-hatch-day-december-2026",
-    "title": "Pokémon GO Chingling Hatch Day (December 2026)",
-    "type": "event",
-    "timeKind": "local",
-    "start": "2026-12-26T11:00:00",
-    "end": "2026-12-26T17:00:00",
-    "sources": [
-      {
-        "name": "Pokémon GO Hub",
-        "url": "https://pokemongohub.net/post/event/pokemon-go-chingling-hatch-day-december-2026/"
-      }
-    ]
-  },
-  {
-    "id": "pokemon-go-hub:this-week-in-pokemon-go-december-21-27-2026",
-    "title": "This Week in Pokémon GO: December 21–27, 2026",
-    "type": "event",
-    "timeKind": "local",
-    "start": "2026-12-26T11:00:00",
-    "end": "2026-12-26T17:00:00",
-    "sources": [
-      {
-        "name": "Pokémon GO Hub",
-        "url": "https://pokemongohub.net/post/event/this-week-in-pokemon-go-december-21-27-2026/"
       }
     ]
   },
@@ -402,34 +360,6 @@
       {
         "name": "Leek Duck",
         "url": "https://leekduck.com/raid-bosses/"
-      }
-    ]
-  },
-  {
-    "id": "leekduck:raidhour20261230",
-    "title": "Tornadus (Therian Forme), Thundurus (Therian Forme), and Landorus (Therian Forme) Raid Hour",
-    "type": "other",
-    "timeKind": "local",
-    "start": "2026-12-30T18:00:00",
-    "end": "2026-12-30T19:00:00",
-    "sources": [
-      {
-        "name": "Leek Duck",
-        "url": "https://leekduck.com/events/raidhour20261230/"
-      }
-    ]
-  },
-  {
-    "id": "leekduck:pokemonspotlighthour2026-12-31",
-    "title": "Plusle and Minun Spotlight Hour",
-    "type": "spotlight hour",
-    "timeKind": "local",
-    "start": "2026-12-31T18:00:00",
-    "end": "2026-12-31T19:00:00",
-    "sources": [
-      {
-        "name": "Leek Duck",
-        "url": "https://leekduck.com/events/pokemonspotlighthour2026-12-31/"
       }
     ]
   },
@@ -906,6 +836,174 @@
       {
         "name": "Leek Duck",
         "url": "https://leekduck.com/events/super-mega-raid-day-january-30-2027/"
+      }
+    ]
+  },
+  {
+    "id": "leekduck:gbl-daydream-destinations_great-league-mega-edition_master-league",
+    "title": "Great League: Mega Edition and Master League | Daydream Destinations",
+    "type": "other",
+    "timeKind": "local",
+    "start": "2027-02-02T21:00:00",
+    "end": "2027-02-09T21:00:00",
+    "sources": [
+      {
+        "name": "Leek Duck",
+        "url": "https://leekduck.com/events/gbl-daydream-destinations_great-league-mega-edition_master-league/"
+      }
+    ]
+  },
+  {
+    "id": "leekduck:february-communityday2027",
+    "title": "February Community Day",
+    "type": "other",
+    "timeKind": "local",
+    "start": "2027-02-06T14:00:00",
+    "end": "2027-02-06T17:00:00",
+    "sources": [
+      {
+        "name": "Leek Duck",
+        "url": "https://leekduck.com/events/february-communityday2027/"
+      }
+    ]
+  },
+  {
+    "id": "leekduck:gbl-daydream-destinations_ultra-league-mega-edition_love-cup-great-league-edition_2027-go-euic-cup",
+    "title": "Ultra League: Mega Edition, Love Cup: Great League Edition, and 2027 GO EUIC Cup | Daydream Destinations",
+    "type": "other",
+    "timeKind": "local",
+    "start": "2027-02-09T21:00:00",
+    "end": "2027-02-16T21:00:00",
+    "sources": [
+      {
+        "name": "Leek Duck",
+        "url": "https://leekduck.com/events/gbl-daydream-destinations_ultra-league-mega-edition_love-cup-great-league-edition_2027-go-euic-cup/"
+      }
+    ]
+  },
+  {
+    "id": "leekduck:raid-day-february-2027",
+    "title": "Raid Day",
+    "type": "other",
+    "timeKind": "local",
+    "start": "2027-02-13T14:00:00",
+    "end": "2027-02-13T17:00:00",
+    "sources": [
+      {
+        "name": "Leek Duck",
+        "url": "https://leekduck.com/events/raid-day-february-2027/"
+      }
+    ]
+  },
+  {
+    "id": "leekduck:choose-your-path-daydream-destinations-2027-02-16",
+    "title": "Choose Your Path: Daydream Destinations (February 16, 2027)",
+    "type": "other",
+    "timeKind": "local",
+    "start": "2027-02-16T10:00:00",
+    "end": "2027-02-21T20:00:00",
+    "sources": [
+      {
+        "name": "Leek Duck",
+        "url": "https://leekduck.com/events/choose-your-path-daydream-destinations-2027-02-16/"
+      }
+    ]
+  },
+  {
+    "id": "leekduck:gbl-daydream-destinations_master-league-mega-edition_mega-catch-cup-great-league-edition_2027-go-euic-cup",
+    "title": "Master League: Mega Edition, Mega Catch Cup: Great League Edition, and 2027 GO EUIC Cup | Daydream Destinations",
+    "type": "other",
+    "timeKind": "local",
+    "start": "2027-02-16T21:00:00",
+    "end": "2027-02-23T21:00:00",
+    "sources": [
+      {
+        "name": "Leek Duck",
+        "url": "https://leekduck.com/events/gbl-daydream-destinations_master-league-mega-edition_mega-catch-cup-great-league-edition_2027-go-euic-cup/"
+      }
+    ]
+  },
+  {
+    "id": "leekduck:pokemon-go-tour-alola-kaohsiung-2027",
+    "title": "Pokémon GO Tour: Alola - Kaohsiung 2027",
+    "type": "other",
+    "timeKind": "local",
+    "start": "2027-02-19T01:00:00",
+    "end": "2027-02-21T09:00:00",
+    "sources": [
+      {
+        "name": "Leek Duck",
+        "url": "https://leekduck.com/events/pokemon-go-tour-alola-kaohsiung-2027/"
+      }
+    ]
+  },
+  {
+    "id": "leekduck:ultra-night-pokemon-go-tour-alola-kaohsiung-2027",
+    "title": "Ultra Night at Pokémon GO Tour: Alola - Kaohsiung 2027",
+    "type": "other",
+    "timeKind": "local",
+    "start": "2027-02-19T09:00:00",
+    "end": "2027-02-21T11:00:00",
+    "sources": [
+      {
+        "name": "Leek Duck",
+        "url": "https://leekduck.com/events/ultra-night-pokemon-go-tour-alola-kaohsiung-2027/"
+      }
+    ]
+  },
+  {
+    "id": "leekduck:pokemon-go-tour-alola-los-angeles-2027",
+    "title": "Pokémon GO Tour: Alola - Los Angeles 2027",
+    "type": "other",
+    "timeKind": "local",
+    "start": "2027-02-19T17:00:00",
+    "end": "2027-02-22T01:00:00",
+    "sources": [
+      {
+        "name": "Leek Duck",
+        "url": "https://leekduck.com/events/pokemon-go-tour-alola-los-angeles-2027/"
+      }
+    ]
+  },
+  {
+    "id": "leekduck:ultra-night-pokemon-go-tour-alola-los-angeles-2027",
+    "title": "Ultra Night at Pokémon GO Tour: Alola - Los Angeles 2027",
+    "type": "other",
+    "timeKind": "local",
+    "start": "2027-02-20T02:00:00",
+    "end": "2027-02-22T04:00:00",
+    "sources": [
+      {
+        "name": "Leek Duck",
+        "url": "https://leekduck.com/events/ultra-night-pokemon-go-tour-alola-los-angeles-2027/"
+      }
+    ]
+  },
+  {
+    "id": "leekduck:gbl-daydream-destinations_great-league-mega-edition_ultra-league-mega-edition_master-league-mega-edition_mega-catch-cup-great-league-edition",
+    "title": "Great League: Mega Edition, Ultra League: Mega Edition, Master League: Mega Edition, and Mega Catch Cup: Great League Edition | Daydream Destinations",
+    "type": "other",
+    "timeKind": "local",
+    "start": "2027-02-23T21:00:00",
+    "end": "2027-03-02T21:00:00",
+    "sources": [
+      {
+        "name": "Leek Duck",
+        "url": "https://leekduck.com/events/gbl-daydream-destinations_great-league-mega-edition_ultra-league-mega-edition_master-league-mega-edition_mega-catch-cup-great-league-edition/"
+      }
+    ]
+  },
+  {
+    "id": "leekduck:pokemon-go-tour-alola-global-2027",
+    "title": "Pokémon GO Tour: Alola - Global 2027",
+    "type": "other",
+    "timeKind": "local",
+    "start": "2027-02-27T10:00:00",
+    "end": "2027-02-28T18:00:00",
+    "sources": [
+      {
+        "name": "Leek Duck",
+        "url": "https://leekduck.com/events/pokemon-go-tour-alola-global-2027/"
       }
     ]
   }
