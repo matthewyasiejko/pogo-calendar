@@ -160,6 +160,7 @@
   2. "Saved only" shows just saved items.
   3. It works on the hosted page on your phone.
 - Commit point: tag `m11-done`
+- M11 deviations/completion: saved item IDs use a dedicated browser-storage module with safe fallback for malformed or unavailable storage. Normal day-panel entries and each grouped raid boss have accessible save/unsave controls; saved grid entries are starred and sorted first on each day. "Saved only" bypasses the normal and raid sub-filters, while unsaving removes an item immediately from that view. Automated tests, type checking, build, and manual approval passed.
 
 ## M12: Highlight new events
 
@@ -196,6 +197,6 @@
 | M8 Categories and raid de-duplication | Complete | m8-done  | Category mapping, raid metadata and folding, FR-11 filter groups                        |
 | M9 Raid lists by tier                 | Complete | m9-done  | Normal/Shadow tier grouping, compact raid grid entry, raid-page and rotation links      |
 | M10 Raid sub-filters                  | Complete | m10-done | Raid tier, Normal/Shadow, kind controls, combined filtering, persistence, reset         |
-| M11 Saved events                      | Planned  | m11-done |                                                                                         |
+| M11 Saved events                      | Complete | m11-done | Saved IDs persist per device, saved items are marked and listed first, and Saved only bypasses other filters |
 | M12 New event highlights              | Planned  | m12-done |                                                                                         |
 | M13 Pokémon GO Hub fix                | Planned  | m13-done |                                                                                         |

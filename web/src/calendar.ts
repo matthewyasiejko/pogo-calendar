@@ -5,12 +5,19 @@ import { filterGroup } from "./filters";
 export const EASTERN = "America/New_York";
 export const DAY_ITEM_PREVIEW_LIMIT = 3;
 
-export function sortDayItems(items: CalendarItem[]): CalendarItem[] {
-  return [...items].sort(
-    (left, right) =>
+export function sortDayItems(
+  items: CalendarItem[],
+  savedIds: Set<string> = new Set(),
+): CalendarItem[] {
+  return [...items].sort((left, right) => {
+    const savedDifference =
+      Number(savedIds.has(right.id)) - Number(savedIds.has(left.id));
+    if (savedDifference !== 0) return savedDifference;
+    return (
       Number(filterGroup(left) === "Long-running") -
-      Number(filterGroup(right) === "Long-running"),
-  );
+      Number(filterGroup(right) === "Long-running")
+    );
+  });
 }
 
 export function previewDayItems<T>(items: T[]): {

@@ -24,6 +24,12 @@ import {
   type RaidTierFilter,
 } from "./filters";
 import { raidBossItems, raidGridSummary } from "./raids";
+import {
+  loadSavedIds,
+  saveSavedIds,
+  savedOnlyItems,
+  toggleSavedIds,
+} from "./saved";
 
 interface DisplayStatus {
   lastRun: string;
@@ -48,6 +54,8 @@ let selectedDay: string | null = null;
 let closeOpenDay: (() => void) | null = null;
 let refreshInProgress = false;
 let refreshNotice = "";
+let savedOnly = false;
+let savedIds = new Set<string>();
 
 const filterStorage: Pick<Storage, "getItem" | "setItem"> | null = (() => {
   try {
@@ -56,6 +64,7 @@ const filterStorage: Pick<Storage, "getItem" | "setItem"> | null = (() => {
     return null;
   }
 })();
+savedIds = loadSavedIds(filterStorage);
 
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") closeOpenDay?.();
@@ -225,6 +234,30 @@ function renderMonth(
   filterTitle.textContent = "Filter groups";
   const filterControls = createElement("div", "filter-controls");
 
+  const savedOnlyControl = createElement(
+    "label",
+    "filter-control saved-only-control",
+  );
+  const savedOnlyCheckbox = createElement("input");
+  savedOnlyCheckbox.type = "checkbox";
+  savedOnlyCheckbox.checked = savedOnly;
+  const savedOnlyText = createElement("span");
+  savedOnlyText.textContent = "Saved only";
+  savedOnlyCheckbox.addEventListener("change", () => {
+    savedOnly = savedOnlyCheckbox.checked;
+    renderMonth(
+      items,
+      month,
+      today,
+      activeGroups,
+      raidFilters,
+      status,
+      statusError,
+    );
+  });
+  savedOnlyControl.append(savedOnlyCheckbox, savedOnlyText);
+  filterControls.append(savedOnlyControl);
+
   for (const group of availableGroups(items)) {
     const label = createElement("label", "filter-control");
     const checkbox = createElement("input");
@@ -338,6 +371,7 @@ function renderMonth(
   reset.type = "button";
   reset.textContent = "Reset";
   reset.addEventListener("click", () => {
+    savedOnly = false;
     renderMonth(
       items,
       month,
@@ -361,7 +395,10 @@ function renderMonth(
   const monthStart = month.toPlainDate({ day: 1 });
   const gridStart = monthStart.subtract({ days: monthStart.dayOfWeek % 7 });
   const expanded = new Map<string, CalendarItem[]>();
-  for (const item of filterItems(items, activeGroups, raidFilters)) {
+  const visibleItems = savedOnly
+    ? savedOnlyItems(items, savedIds)
+    : filterItems(items, activeGroups, raidFilters);
+  for (const item of visibleItems) {
     for (const day of expandItemToDays(item)) {
       const dayItems = expanded.get(day) ?? [];
       dayItems.push(item);
@@ -369,7 +406,7 @@ function renderMonth(
     }
   }
   for (const dayItems of expanded.values()) {
-    dayItems.splice(0, dayItems.length, ...sortDayItems(dayItems));
+    dayItems.splice(0, dayItems.length, ...sortDayItems(dayItems, savedIds));
   }
 
   const openDay = (date: string): void => {
@@ -413,6 +450,7 @@ function renderMonth(
     const itemList = createElement("div", "day-items");
     const dayItems = expanded.get(dateString) ?? [];
     const raids = raidBossItems(dayItems);
+    const raidsSaved = raids.some((item) => savedIds.has(item.id));
     const previewEntries: Array<
       { kind: "raids"; title: string } | { kind: "item"; item: CalendarItem }
     > =
@@ -423,10 +461,17 @@ function renderMonth(
               dayItems.filter((item) => item.type !== "raid boss"),
             ).map((item) => ({ kind: "item" as const, item })),
           ]
-        : sortDayItems(dayItems).map((item) => ({
+        : sortDayItems(dayItems, savedIds).map((item) => ({
             kind: "item" as const,
             item,
           }));
+    previewEntries.sort((left, right) => {
+      const leftSaved =
+        left.kind === "raids" ? raidsSaved : savedIds.has(left.item.id);
+      const rightSaved =
+        right.kind === "raids" ? raidsSaved : savedIds.has(right.item.id);
+      return Number(rightSaved) - Number(leftSaved);
+    });
     const { visibleItems, remainingCount } = previewDayItems(previewEntries);
     for (const entry of visibleItems) {
       if (entry.kind === "raids") {
@@ -442,7 +487,14 @@ function renderMonth(
         marker.setAttribute("aria-label", "Raids");
         const titleText = createElement("span", "item-title");
         titleText.textContent = entry.title;
-        button.append(marker, titleText);
+        button.append(marker);
+        if (raidsSaved) {
+          const savedMarker = createElement("span", "saved-marker");
+          savedMarker.textContent = "★";
+          savedMarker.setAttribute("aria-label", "Saved");
+          button.append(savedMarker);
+        }
+        button.append(titleText);
         button.addEventListener("click", () => openDay(dateString));
         itemList.append(button);
         continue;
@@ -474,6 +526,12 @@ function renderMonth(
       marker.title = group;
       marker.setAttribute("aria-label", group);
 
+      if (savedIds.has(item.id)) {
+        const savedMarker = createElement("span", "saved-marker");
+        savedMarker.textContent = "★";
+        savedMarker.setAttribute("aria-label", "Saved");
+        link.append(savedMarker);
+      }
       const titleText = createElement("span", "item-title");
       titleText.textContent = item.title;
       link.append(marker, titleText);
@@ -528,7 +586,25 @@ function renderMonth(
     closeOpenDay = closeDay;
     layout.append(
       backdrop,
-      createDayDetail(selectedDay, detailItems, closeDay),
+      createDayDetail(
+        selectedDay,
+        detailItems,
+        closeDay,
+        savedIds,
+        (itemIds) => {
+          savedIds = toggleSavedIds(savedIds, itemIds);
+          saveSavedIds(filterStorage, savedIds);
+          renderMonth(
+            items,
+            month,
+            today,
+            activeGroups,
+            raidFilters,
+            status,
+            statusError,
+          );
+        },
+      ),
     );
   }
 

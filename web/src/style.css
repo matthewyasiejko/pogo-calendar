@@ -359,9 +359,48 @@ body {
 }
 
 .item-title {
+  grid-column: 2 / -1;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.saved-marker {
+  color: #a06a00;
+  font-size: 0.72rem;
+  line-height: 1;
+  text-align: center;
+}
+
+.saved-marker + .item-title {
+  grid-column: 3;
+}
+
+.calendar-item:has(.saved-marker) {
+  grid-template-columns: 0.9rem 0.75rem minmax(0, 1fr);
+}
+
+.save-button {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid #b8c0d1;
+  border-radius: 0.35rem;
+  background: white;
+  color: #a06a00;
+  padding: 0.35rem;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.raid-boss-entry {
+  white-space: nowrap;
+}
+
+.raid-boss-entry .save-button {
+  min-width: 44px;
+  min-height: 44px;
+  margin-left: 0.35rem;
+  vertical-align: middle;
 }
 
 .day-more {
@@ -512,6 +551,11 @@ body {
   display: inline-block;
   margin-top: 0.3rem;
   color: #244c9b;
+}
+
+.day-detail-item .save-button {
+  display: block;
+  margin-top: 0.35rem;
 }
 
 @media (max-width: 600px) {

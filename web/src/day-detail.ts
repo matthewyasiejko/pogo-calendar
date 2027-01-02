@@ -74,6 +74,8 @@ function createRaidBossLink(
 function createRaidTier(
   tier: RaidTierGroup,
   headingEndDate: string | null,
+  savedIds: Set<string>,
+  onToggleSaved: (itemIds: string[]) => void,
 ): HTMLElement {
   const section = document.createElement("section");
   section.className = "raid-tier";
@@ -92,7 +94,23 @@ function createRaidTier(
   bosses.className = "raid-bosses";
   for (const [index, boss] of tier.bosses.entries()) {
     if (index > 0) bosses.append(document.createTextNode(", "));
-    bosses.append(createRaidBossLink(boss));
+    const bossEntry = document.createElement("span");
+    bossEntry.className = "raid-boss-entry";
+    bossEntry.append(createRaidBossLink(boss));
+    const bossIds = boss.items.map((item) => item.id);
+    const saved = bossIds.some((id) => savedIds.has(id));
+    const save = document.createElement("button");
+    save.type = "button";
+    save.className = "save-button";
+    save.textContent = saved ? "★" : "☆";
+    save.setAttribute(
+      "aria-label",
+      `${saved ? "Unsave" : "Save"} ${boss.name}`,
+    );
+    save.setAttribute("aria-pressed", String(saved));
+    save.addEventListener("click", () => onToggleSaved(bossIds));
+    bossEntry.append(save);
+    bosses.append(bossEntry);
     if (!headingEndDate) {
       bosses.append(document.createTextNode(` (ends ${bossDateLabel(boss)})`));
     }
@@ -101,7 +119,11 @@ function createRaidTier(
   return section;
 }
 
-function createRaidBlock(items: CalendarItem[]): HTMLElement | null {
+function createRaidBlock(
+  items: CalendarItem[],
+  savedIds: Set<string>,
+  onToggleSaved: (itemIds: string[]) => void,
+): HTMLElement | null {
   const raids = raidBossItems(items);
   const groups = groupRaidBosses(raids);
   if (groups.length === 0) return null;
@@ -124,7 +146,9 @@ function createRaidBlock(items: CalendarItem[]): HTMLElement | null {
         tier.endDates.length === 1
           ? formatDate(tier.bosses[0].items[0], tier.endDates[0])
           : null;
-      kindSection.append(createRaidTier(tier, headingEndDate));
+      kindSection.append(
+        createRaidTier(tier, headingEndDate, savedIds, onToggleSaved),
+      );
     }
     block.append(kindSection);
   }
@@ -185,6 +209,8 @@ export function createDayDetail(
   date: string,
   items: CalendarItem[],
   onClose: () => void,
+  savedIds: Set<string>,
+  onToggleSaved: (itemIds: string[]) => void,
 ): HTMLElement {
   const panel = document.createElement("aside");
   panel.className = "day-detail";
@@ -208,7 +234,7 @@ export function createDayDetail(
   header.append(title, close);
   panel.append(header);
 
-  const raidBlock = createRaidBlock(items);
+  const raidBlock = createRaidBlock(items, savedIds, onToggleSaved);
   if (raidBlock) panel.append(raidBlock);
 
   const list = document.createElement("ul");
@@ -230,6 +256,18 @@ export function createDayDetail(
     dates.textContent = `${formatDateTime(item, item.start)} – ${formatDateTime(item, item.end)}${item.timeKind === "fixed" ? " ET" : " (local)"}`;
 
     entry.append(itemTitle, type, dates);
+    const save = document.createElement("button");
+    save.type = "button";
+    save.className = "save-button";
+    const saved = savedIds.has(item.id);
+    save.textContent = saved ? "★" : "☆";
+    save.setAttribute(
+      "aria-label",
+      `${saved ? "Unsave" : "Save"} ${item.title}`,
+    );
+    save.setAttribute("aria-pressed", String(saved));
+    save.addEventListener("click", () => onToggleSaved([item.id]));
+    entry.append(save);
     for (const source of item.sources) {
       const link = document.createElement("a");
       link.href = source.url;

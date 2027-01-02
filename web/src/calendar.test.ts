@@ -29,6 +29,16 @@ describe("expandItemToDays", () => {
     expect(sortDayItems([longRunning, short])).toEqual([short, longRunning]);
   });
 
+  it("lists saved items first", () => {
+    const first = item({ id: "first", title: "First" });
+    const saved = item({ id: "saved", title: "Saved" });
+
+    expect(sortDayItems([first, saved], new Set(["saved"]))).toEqual([
+      saved,
+      first,
+    ]);
+  });
+
   it("expands a one-day item", () => {
     expect(expandItemToDays(item({}))).toEqual(["2026-03-10"]);
   });
