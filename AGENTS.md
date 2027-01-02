@@ -25,7 +25,7 @@ A personal Pokémon GO calendar. A daily data job pulls events and raid bosses f
 
 - Folders are defined in docs/architecture.md ("Project structure"). Do not invent new top-level folders without asking.
 - One file per source in `src/sources/`. Each source fetches and parses one site and returns items in the common format. A source never imports another source.
-- Common item format: `id`, `title`, `type`, `timeKind` (`fixed` or `local`), `start`, `end`, `sources` (list of `{ name, url }`). See docs/architecture.md.
+- Common item format: `id`, `title`, `type`, `timeKind` (`fixed` or `local`), `start`, `end`, `sources` (list of `{ name, url }`). Raid items may also include `raid` metadata with tiers, Shadow status, and bosses. See docs/architecture.md.
 - Dates and times: use the Temporal API. Fixed-moment items display in US Eastern (`America/New_York`). Local-time items have no time zone and display as written.
 - The calendar page only reads `data/events.json` and `data/status.json`. It never fetches from source sites.
 - Politeness to sources: one fetch per page per run, a descriptive User-Agent, a short delay between requests, cache responses. Check a site's terms and robots rules before writing its fetcher. If a site blocks requests, stop and report it. Do not work around blocks.
@@ -49,7 +49,7 @@ A personal Pokémon GO calendar. A daily data job pulls events and raid bosses f
 
 ## Current state
 
-- Last completed milestone: M7 Second source and merging
-- Next milestone: M8 Categories and raid de-duplication (M9 to M13 also planned in docs/milestones.md)
-- Known issues: Leek Duck Terms of Use/acceptable-use page was not discoverable; robots.txt has only sitemap declarations. Pokémon GO Hub has no dedicated terms page, but its robots.txt allows normal crawling except `/wp-admin/`. Safari and Firefox M2 layout checks could not be performed in this environment. GitHub's 60-day safeguard relies on daily data commits; GitHub documentation does not explicitly confirm how `GITHUB_TOKEN` commits count toward repository activity. The real M7 refresh did not contain an overlapping event for the duplicate manual check.
-- Open question: none for M7
+- Last completed milestone: M8 Categories and raid de-duplication
+- Next milestone: M9 Raid lists by tier (M10 to M13 also planned in docs/milestones.md)
+- Known issues: Leek Duck Terms of Use/acceptable-use page was not discoverable; robots.txt has only sitemap declarations. Pokémon GO Hub has no dedicated terms page, but its robots.txt allows normal crawling except `/wp-admin/`. Safari and Firefox M2 layout checks could not be performed in this environment. GitHub's 60-day safeguard relies on daily data commits; GitHub documentation does not explicitly confirm how `GITHUB_TOKEN` commits count toward repository activity.
+- Open question: none for M8

@@ -44,3 +44,5 @@ One line per decision, with the reason and date.
 - 2027-01-01: A day's raid bosses show as one list by tier with a single raid page link; rotation names keep their event links. Reason: less repetition, and future rotations are not on the raid page.
 - 2027-01-01: GO Battle League has its own filter group. Reason: its weekly rotations are not long-running.
 - 2027-01-01: Hub items are kept until they end. Reason: its RSS feed only holds recent posts, so events vanished when they scrolled off.
+- 2027-01-02: M8 derives calendar filter groups from item type and duration instead of storing UI groups. Reason: stored data stays source-focused while Events, Community Days, Spotlight Hours, Raids, Max Battles, GO Battle League, Long-running, and Other remain consistent in the UI.
+- 2027-01-02: M8 folds matching raid-boss-page entries into raid rotation items, but never into Raid Hours or Raid Days. Reason: removes duplicate current bosses while preserving separate timed raid activities and unmatched bosses.

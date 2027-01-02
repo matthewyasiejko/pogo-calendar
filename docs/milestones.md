@@ -124,6 +124,7 @@
   2. A current 5-star, Mega, or Shadow boss appears once, with both source links.
   3. Turning off Long-running removes passes and seasons but keeps Shadow Raid rotations.
 - Commit point: tag `m8-done`
+- M8 deviations/completion: Leek Duck's hyphenated event types now map to the FR-11 categories, with unmapped values logged as `other`; Pokémon GO Hub Raid Days are raids. Raid items carry tier, Shadow, and boss metadata, boss-page IDs include the start date, and matching boss-page entries are folded into raid rotations while unmatched bosses remain separate. The UI derives FR-11 filter groups, applies the strict 168-hour Long-running boundary, places short items before long-running items in day previews, and uses distinct group markers. Automated tests and manual approval passed.
 
 ## M9: Raid lists by tier
 
@@ -180,19 +181,19 @@
 
 ## Status
 
-| Milestone                          | Status   | Tag     | Notes                                                                                   |
-| ---------------------------------- | -------- | ------- | --------------------------------------------------------------------------------------- |
-| M0 Walking skeleton                | Complete | m0-done | Deployed via GitHub Pages Actions; workflow explicitly enables Pages                    |
-| M1 Leek Duck to a plain list       | Complete | m1-done | Dated Leek Duck list, raid bosses, refresh, fixtures, and hosted data                   |
-| M2 Month calendar                  | Complete | m2-done | Visual month grid, month switch, day expansion, and responsive layout                   |
-| M3 Filters                         | Complete | m3-done | Type filters, reset, derived controls, and whole-grid filtering                         |
-| M4 Day detail                      | Complete | m4-done | Three-item previews, responsive day detail, and filter-aware panel                      |
-| M5 Refresh and reliability (local) | Complete | m5-done | Local server, daily refresh, failure handling, and status                               |
-| M6 Hosted refresh                  | Complete | m6-done | Hosted probe passed; workflow, phone instructions, and deployment dispatch added        |
-| M7 Second source and merging       | Complete | m7-done | Two isolated sources, RSS parsing, merge/deduplication, source links, failure isolation |
-| M8 Categories and raid de-duplication | Planned | m8-done | |
-| M9 Raid lists by tier | Planned | m9-done | |
-| M10 Raid sub-filters | Planned | m10-done | |
-| M11 Saved events | Planned | m11-done | |
-| M12 New event highlights | Planned | m12-done | |
-| M13 Pokémon GO Hub fix | Planned | m13-done | |
+| Milestone                             | Status   | Tag      | Notes                                                                                   |
+| ------------------------------------- | -------- | -------- | --------------------------------------------------------------------------------------- |
+| M0 Walking skeleton                   | Complete | m0-done  | Deployed via GitHub Pages Actions; workflow explicitly enables Pages                    |
+| M1 Leek Duck to a plain list          | Complete | m1-done  | Dated Leek Duck list, raid bosses, refresh, fixtures, and hosted data                   |
+| M2 Month calendar                     | Complete | m2-done  | Visual month grid, month switch, day expansion, and responsive layout                   |
+| M3 Filters                            | Complete | m3-done  | Type filters, reset, derived controls, and whole-grid filtering                         |
+| M4 Day detail                         | Complete | m4-done  | Three-item previews, responsive day detail, and filter-aware panel                      |
+| M5 Refresh and reliability (local)    | Complete | m5-done  | Local server, daily refresh, failure handling, and status                               |
+| M6 Hosted refresh                     | Complete | m6-done  | Hosted probe passed; workflow, phone instructions, and deployment dispatch added        |
+| M7 Second source and merging          | Complete | m7-done  | Two isolated sources, RSS parsing, merge/deduplication, source links, failure isolation |
+| M8 Categories and raid de-duplication | Complete | m8-done  | Category mapping, raid metadata and folding, FR-11 filter groups                        |
+| M9 Raid lists by tier                 | Planned  | m9-done  |                                                                                         |
+| M10 Raid sub-filters                  | Planned  | m10-done |                                                                                         |
+| M11 Saved events                      | Planned  | m11-done |                                                                                         |
+| M12 New event highlights              | Planned  | m12-done |                                                                                         |
+| M13 Pokémon GO Hub fix                | Planned  | m13-done |                                                                                         |

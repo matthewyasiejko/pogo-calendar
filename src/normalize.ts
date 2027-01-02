@@ -3,17 +3,30 @@ import { Temporal } from "@js-temporal/polyfill";
 export type ItemType =
   | "event"
   | "raid boss"
-  | "community day"
   | "raid hour"
+  | "raid day"
+  | "community day"
   | "spotlight hour"
+  | "max battle"
+  | "battle league"
+  | "go pass"
+  | "season"
+  | "research"
   | "other";
 
 export type TimeKind = "fixed" | "local";
+
+export interface RaidInfo {
+  tiers: Array<1 | 3 | 5 | "mega">;
+  shadow: boolean;
+  bosses: string[];
+}
 
 export interface CalendarItem {
   id: string;
   title: string;
   type: ItemType;
+  raid?: RaidInfo;
   timeKind: TimeKind;
   start: string;
   end: string;
@@ -24,6 +37,7 @@ export interface RawItem {
   id?: string;
   title: string;
   type: ItemType;
+  raid?: RaidInfo;
   timeKind?: TimeKind;
   startFixed?: boolean;
   start: string;
@@ -80,6 +94,7 @@ export function normalizeItem(raw: RawItem): CalendarItem {
     id,
     title: raw.title.trim(),
     type: raw.type,
+    raid: raw.raid,
     timeKind,
     start,
     end,

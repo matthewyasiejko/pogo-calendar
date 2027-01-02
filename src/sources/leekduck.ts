@@ -2,7 +2,7 @@ import * as cheerio from "cheerio";
 import { createHash } from "node:crypto";
 import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import { basename, join } from "node:path";
-import type { RawItem } from "../normalize";
+import type { ItemType, RaidInfo, RawItem } from "../normalize";
 
 export const LEEKDUCK_EVENTS_URL = "https://leekduck.com/events/";
 export const LEEKDUCK_RAIDS_URL = "https://leekduck.com/raid-bosses/";
@@ -76,6 +76,61 @@ function localIso(date: string, time: string): string {
   return `${year}-${month}-${day}T${hours}:${minutes}`;
 }
 
+function listedType(type: string): ItemType {
+  const mapped: Record<string, ItemType> = {
+    "raid-battles": "raid boss",
+    "raid-hour": "raid hour",
+    "raid-day": "raid day",
+    "community-day": "community day",
+    "pokémon-spotlight-hour": "spotlight hour",
+    "max-battles": "max battle",
+    "max-mondays": "max battle",
+    "go-battle-league": "battle league",
+    "go-pass": "go pass",
+    season: "season",
+    research: "research",
+    "timed-research": "research",
+    event: "event",
+    "choose-your-path": "event",
+    "pokémon-go-tour": "event",
+  };
+  const result = mapped[type];
+  if (!result) console.warn(`Leek Duck: unmapped event type "${type}"`);
+  return result ?? "other";
+}
+
+function raidTiers(title: string): RaidInfo["tiers"] {
+  const lower = title.toLowerCase();
+  const tiers: RaidInfo["tiers"] = [];
+  if (lower.includes("mega")) tiers.push("mega");
+  if (/(^|\s)1[- ]star/.test(lower)) tiers.push(1);
+  if (/(^|\s)3[- ]star/.test(lower)) tiers.push(3);
+  if (/(^|\s)5[- ]star/.test(lower)) tiers.push(5);
+  return tiers;
+}
+
+function raidBosses(title: string): string[] {
+  const beforeQualifier = title
+    .split(/\s+(?:in|for)\s+(?:[15]-star|Mega|Shadow)\b/i)[0]
+    ?.replace(/\s+(?:raid|raids|battles|hour|day)\b.*$/i, "")
+    .trim();
+  if (!beforeQualifier) return [];
+  return beforeQualifier
+    .replace(/\s+and\s+/gi, ", ")
+    .split(/\s*,\s*/)
+    .map((name) => name.trim())
+    .filter(Boolean);
+}
+
+function raidInfo(title: string): RaidInfo {
+  const lower = title.toLowerCase();
+  return {
+    tiers: raidTiers(title),
+    shadow: lower.includes("shadow"),
+    bosses: raidBosses(title),
+  };
+}
+
 export function parseEventsListing(html: string): RawItem[] {
   const $ = cheerio.load(html);
   const items: RawItem[] = [];
@@ -94,26 +149,19 @@ export function parseEventsListing(html: string): RawItem[] {
         wrapper.attr("data-event-date-sort");
       if (!start || !end) return;
 
-      const listedType = (
+      const listedTypeValue = (
         wrapper.attr("data-event-type") ?? "event"
       ).toLowerCase();
-      const type =
-        listedType === "raid battles"
-          ? "raid boss"
-          : listedType === "raid hour"
-            ? "raid hour"
-            : listedType === "community day"
-              ? "community day"
-              : listedType.includes("spotlight")
-                ? "spotlight hour"
-                : listedType === "event"
-                  ? "event"
-                  : "other";
+      const type = listedType(listedTypeValue);
       const url = new URL(href, "https://leekduck.com").toString();
       items.push({
         id: `leekduck:${basename(href.replace(/\/$/, ""))}`,
         title,
         type,
+        raid:
+          type === "raid boss" || type === "raid hour" || type === "raid day"
+            ? raidInfo(title)
+            : undefined,
         timeKind: "local",
         start,
         end,
@@ -189,20 +237,34 @@ function raidItems(
   const items: RawItem[] = [];
   $(containerSelector)
     .find(".tier")
-    .each((_tierIndex, tier) => {
-      const tierName = $(tier).find(".tier-label").text().trim();
-      $(tier)
+    .each((_tierIndex, tierElement) => {
+      const tierName = $(tierElement).find(".tier-label").text().trim();
+      const raidTier = tierName.toLowerCase().includes("mega")
+        ? "mega"
+        : tierName.toLowerCase().includes("1")
+          ? 1
+          : tierName.toLowerCase().includes("3")
+            ? 3
+            : tierName.toLowerCase().includes("5")
+              ? 5
+              : null;
+      $(tierElement)
         .find("p.name")
         .each((_bossIndex, nameElement) => {
           const name = $(nameElement).text().trim();
           if (!name) return;
           items.push({
-            id: `leekduck:raid-boss:${name
+            id: `leekduck:raid-boss:${start.slice(0, 10)}:${name
               .toLowerCase()
               .replace(/[^a-z0-9]+/g, "-")
               .replace(/^-|-$/g, "")}`,
             title: name,
             type: "raid boss",
+            raid: {
+              tiers: raidTier === null ? [] : [raidTier],
+              shadow: containerSelector.includes("shadow"),
+              bosses: [name],
+            },
             timeKind: "local",
             start,
             end,

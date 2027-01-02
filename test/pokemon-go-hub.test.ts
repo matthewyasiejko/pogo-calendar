@@ -15,6 +15,20 @@ afterEach(() => {
 });
 
 describe("Pokémon GO Hub parser", () => {
+  it("classifies raid days as raids", () => {
+    const xml = `<?xml version="1.0"?>
+      <rss><channel><item>
+        <title>Shadow Raid Day</title>
+        <link>https://pokemongohub.net/post/event/shadow-raid-day/</link>
+        <content:encoded xmlns:content="http://purl.org/rss/1.0/modules/content/">
+          Shadow Raid Day begins January 3, 2027, from 10:00 a.m. to 5:00 p.m. local time.
+        </content:encoded>
+      </item></channel></rss>`;
+    expect(parseEventsFeed(xml)).toEqual([
+      expect.objectContaining({ type: "raid day" }),
+    ]);
+  });
+
   it("parses event posts from the RSS feed", () => {
     expect(parseEventsFeed(fixture("pogo-hub-events.xml"))).toContainEqual(
       expect.objectContaining({

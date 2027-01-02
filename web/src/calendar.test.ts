@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { CalendarItem } from "../../src/normalize";
-import { expandItemToDays, previewDayItems } from "./calendar";
+import { expandItemToDays, previewDayItems, sortDayItems } from "./calendar";
 
 function item(overrides: Partial<CalendarItem>): CalendarItem {
   return {
@@ -16,6 +16,19 @@ function item(overrides: Partial<CalendarItem>): CalendarItem {
 }
 
 describe("expandItemToDays", () => {
+  it("lists short items before long-running items", () => {
+    const short = item({ id: "short", title: "Short" });
+    const longRunning = item({
+      id: "pass",
+      title: "GO Pass",
+      type: "go pass",
+      start: "2026-03-10T10:00:00",
+      end: "2026-03-18T10:00:00",
+    });
+
+    expect(sortDayItems([longRunning, short])).toEqual([short, longRunning]);
+  });
+
   it("expands a one-day item", () => {
     expect(expandItemToDays(item({}))).toEqual(["2026-03-10"]);
   });

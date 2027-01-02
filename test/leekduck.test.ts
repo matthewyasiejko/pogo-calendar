@@ -16,6 +16,36 @@ afterEach(() => {
 });
 
 describe("Leek Duck parsers", () => {
+  it("maps hyphenated event types and adds raid metadata", () => {
+    const html = `
+      <span class="event-header-item-wrapper"
+        data-event-start-date-check="2026-12-22T10:00"
+        data-event-end-date="2026-12-22T11:00"
+        data-event-type="raid-battles">
+        <a class="event-item-link" href="/events/mega-latios-in-mega-raids/">link</a>
+        <h2>Mega Latios in Mega Raids</h2>
+      </span>
+      <span class="event-header-item-wrapper"
+        data-event-start-date-check="2026-12-22T10:00"
+        data-event-end-date="2026-12-22T11:00"
+        data-event-type="go-pass">
+        <a class="event-item-link" href="/events/go-pass/">link</a>
+        <h2>GO Pass</h2>
+      </span>`;
+
+    expect(parseEventsListing(html)).toEqual([
+      expect.objectContaining({
+        type: "raid boss",
+        raid: {
+          tiers: ["mega"],
+          shadow: false,
+          bosses: ["Mega Latios"],
+        },
+      }),
+      expect.objectContaining({ type: "go pass" }),
+    ]);
+  });
+
   it("parses event cards and a detail-like schedule from the listing fixture", () => {
     const items = parseEventsListing(fixture("leekduck-events.html"));
     expect(items.length).toBeGreaterThan(50);
@@ -46,8 +76,13 @@ describe("Leek Duck parsers", () => {
         timeKind: "local",
         start: "2026-12-23T06:00",
         end: "2026-12-28T20:00",
+        raid: expect.objectContaining({
+          shadow: false,
+          bosses: ["Dedenne wearing Holiday Attire"],
+        }),
       }),
     );
+    expect(items[0].id).toContain("2026-12-23");
   });
 
   it("saved event detail fixture contains the structured schedule payload", () => {

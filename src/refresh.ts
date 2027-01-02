@@ -1,6 +1,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import { resolve, join } from "node:path";
+import { Temporal } from "@js-temporal/polyfill";
 import { normalizeItems, type CalendarItem, type RawItem } from "./normalize";
 import { mergeItems } from "./merge";
 import { fetchLeekDuck, type FetchOptions } from "./sources/leekduck";
@@ -167,7 +168,10 @@ export async function runRefresh(
         force: options.force ?? process.env.FORCE_REFRESH === "1",
         delayMs: 250,
       });
-      const normalizedItems = normalizeItems(rawItems);
+      const normalizedItems = normalizeItems(
+        rawItems,
+        Temporal.Instant.from(now().toISOString()),
+      );
       refreshedGroups.push(normalizedItems);
       sources[source.name] = {
         success: true,

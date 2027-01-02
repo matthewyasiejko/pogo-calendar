@@ -1,13 +1,20 @@
 import { Temporal } from "@js-temporal/polyfill";
 import "./style.css";
 import type { CalendarItem } from "../../src/normalize";
-import { easternToday, expandItemToDays, previewDayItems } from "./calendar";
+import {
+  easternToday,
+  expandItemToDays,
+  previewDayItems,
+  sortDayItems,
+} from "./calendar";
 import { createDayDetail } from "./day-detail";
 import {
-  allTypesEnabled,
-  availableTypes,
+  allGroupsEnabled,
+  availableGroups,
+  filterGroup,
   filterItems,
-  toggleType,
+  toggleGroup,
+  type FilterGroup,
 } from "./filters";
 
 interface DisplayStatus {
@@ -67,7 +74,7 @@ function renderMonth(
   items: CalendarItem[],
   month: Temporal.PlainYearMonth,
   today: Temporal.PlainDate,
-  activeTypes: Set<CalendarItem["type"]>,
+  activeGroups: Set<FilterGroup>,
   status: DisplayStatus | null,
   statusError: string | null,
 ): void {
@@ -98,7 +105,7 @@ function renderMonth(
       target.year === month.year && target.month === month.month,
     );
     button.addEventListener("click", () =>
-      renderMonth(items, target, today, activeTypes, status, statusError),
+      renderMonth(items, target, today, activeGroups, status, statusError),
     );
     controls.append(button);
   }
@@ -186,18 +193,18 @@ function renderMonth(
 
   const filters = createElement("section", "type-filters");
   const filterTitle = createElement("h2");
-  filterTitle.textContent = "Item types";
+  filterTitle.textContent = "Filter groups";
   const filterControls = createElement("div", "filter-controls");
 
-  for (const type of availableTypes(items)) {
+  for (const group of availableGroups(items)) {
     const label = createElement("label", "filter-control");
     const checkbox = createElement("input");
     checkbox.type = "checkbox";
-    checkbox.checked = activeTypes.has(type);
+    checkbox.checked = activeGroups.has(group);
     const labelText = createElement("span");
-    labelText.textContent = type;
+    labelText.textContent = group;
     checkbox.addEventListener("change", () => {
-      const next = toggleType(activeTypes, type, checkbox.checked);
+      const next = toggleGroup(activeGroups, group, checkbox.checked);
       renderMonth(items, month, today, next, status, statusError);
     });
     label.append(checkbox, labelText);
@@ -212,7 +219,7 @@ function renderMonth(
       items,
       month,
       today,
-      allTypesEnabled(availableTypes(items)),
+      allGroupsEnabled(availableGroups(items)),
       status,
       statusError,
     ),
@@ -230,17 +237,20 @@ function renderMonth(
   const monthStart = month.toPlainDate({ day: 1 });
   const gridStart = monthStart.subtract({ days: monthStart.dayOfWeek % 7 });
   const expanded = new Map<string, CalendarItem[]>();
-  for (const item of filterItems(items, activeTypes)) {
+  for (const item of filterItems(items, activeGroups)) {
     for (const day of expandItemToDays(item)) {
       const dayItems = expanded.get(day) ?? [];
       dayItems.push(item);
       expanded.set(day, dayItems);
     }
   }
+  for (const dayItems of expanded.values()) {
+    dayItems.splice(0, dayItems.length, ...sortDayItems(dayItems));
+  }
 
   const openDay = (date: string): void => {
     selectedDay = date;
-    renderMonth(items, month, today, activeTypes, status, statusError);
+    renderMonth(items, month, today, activeGroups, status, statusError);
     appRoot.querySelector<HTMLButtonElement>(".day-detail-close")?.focus();
   };
   for (let index = 0; index < 42; index += 1) {
@@ -279,9 +289,23 @@ function renderMonth(
       link.rel = "noopener noreferrer";
 
       const marker = createElement("span", "type-marker");
-      marker.textContent = item.type.slice(0, 1).toUpperCase();
-      marker.title = item.type;
-      marker.setAttribute("aria-label", item.type);
+      const group = filterGroup(item);
+      const markerText: Record<FilterGroup, string> = {
+        Events: "Ev",
+        "Community Days": "CD",
+        "Spotlight Hours": "SH",
+        Raids: "Rd",
+        "Max Battles": "MB",
+        "GO Battle League": "BL",
+        "Long-running": "LR",
+        Other: "Ot",
+      };
+      marker.textContent = markerText[group];
+      marker.classList.add(
+        `marker-${group.toLowerCase().replace(/[^a-z]+/g, "-")}`,
+      );
+      marker.title = group;
+      marker.setAttribute("aria-label", group);
 
       const titleText = createElement("span", "item-title");
       titleText.textContent = item.title;
@@ -318,7 +342,7 @@ function renderMonth(
     const closeDay = (): void => {
       const closingDay = selectedDay;
       selectedDay = null;
-      renderMonth(items, month, today, activeTypes, status, statusError);
+      renderMonth(items, month, today, activeGroups, status, statusError);
       if (closingDay) {
         appRoot
           .querySelector<HTMLButtonElement>(`button[data-day="${closingDay}"]`)
@@ -364,7 +388,7 @@ async function load(showLoading = true): Promise<void> {
     items,
     today.with({ day: 1 }).toPlainYearMonth(),
     today,
-    allTypesEnabled(availableTypes(items)),
+    allGroupsEnabled(availableGroups(items)),
     status,
     statusError,
   );

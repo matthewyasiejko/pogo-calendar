@@ -115,6 +115,7 @@ function itemType(title: string): ItemType {
   const lower = title.toLowerCase();
   if (lower.includes("community day")) return "community day";
   if (lower.includes("raid hour")) return "raid hour";
+  if (lower.includes("raid day")) return "raid day";
   if (lower.includes("spotlight hour")) return "spotlight hour";
   if (lower.includes("raid")) return "raid boss";
   return "event";
