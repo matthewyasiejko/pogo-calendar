@@ -16,6 +16,7 @@ import {
   toggleGroup,
   type FilterGroup,
 } from "./filters";
+import { raidBossItems, raidGridSummary } from "./raids";
 
 interface DisplayStatus {
   lastRun: string;
@@ -280,8 +281,43 @@ function renderMonth(
 
     const itemList = createElement("div", "day-items");
     const dayItems = expanded.get(dateString) ?? [];
-    const { visibleItems, remainingCount } = previewDayItems(dayItems);
-    for (const item of visibleItems) {
+    const raids = raidBossItems(dayItems);
+    const previewEntries: Array<
+      { kind: "raids"; title: string } | { kind: "item"; item: CalendarItem }
+    > =
+      raids.length > 0
+        ? [
+            { kind: "raids", title: raidGridSummary(raids) },
+            ...sortDayItems(
+              dayItems.filter((item) => item.type !== "raid boss"),
+            ).map((item) => ({ kind: "item" as const, item })),
+          ]
+        : sortDayItems(dayItems).map((item) => ({
+            kind: "item" as const,
+            item,
+          }));
+    const { visibleItems, remainingCount } = previewDayItems(previewEntries);
+    for (const entry of visibleItems) {
+      if (entry.kind === "raids") {
+        const button = createElement("button", "calendar-item calendar-raids");
+        button.type = "button";
+        button.setAttribute(
+          "aria-label",
+          `Open Raids for ${date.toLocaleString("en-US", { dateStyle: "full" })}`,
+        );
+        const marker = createElement("span", "type-marker marker-raids");
+        marker.textContent = "Rd";
+        marker.title = "Raids";
+        marker.setAttribute("aria-label", "Raids");
+        const titleText = createElement("span", "item-title");
+        titleText.textContent = entry.title;
+        button.append(marker, titleText);
+        button.addEventListener("click", () => openDay(dateString));
+        itemList.append(button);
+        continue;
+      }
+
+      const item = entry.item;
       const source = item.sources[0];
       const link = createElement("a", "calendar-item");
       if (source) link.href = source.url;

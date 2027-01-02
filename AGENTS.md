@@ -49,7 +49,7 @@ A personal Pokémon GO calendar. A daily data job pulls events and raid bosses f
 
 ## Current state
 
-- Last completed milestone: M8 Categories and raid de-duplication
-- Next milestone: M9 Raid lists by tier (M10 to M13 also planned in docs/milestones.md)
+- Last completed milestone: M9 Raid lists by tier
+- Next milestone: M10 Raid sub-filters (M11 to M13 also planned in docs/milestones.md)
 - Known issues: Leek Duck Terms of Use/acceptable-use page was not discoverable; robots.txt has only sitemap declarations. Pokémon GO Hub has no dedicated terms page, but its robots.txt allows normal crawling except `/wp-admin/`. Safari and Firefox M2 layout checks could not be performed in this environment. GitHub's 60-day safeguard relies on daily data commits; GitHub documentation does not explicitly confirm how `GITHUB_TOKEN` commits count toward repository activity.
-- Open question: none for M8
+- Open question: none for M9

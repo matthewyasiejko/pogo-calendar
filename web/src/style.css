@@ -247,6 +247,15 @@ body {
   text-decoration: underline;
 }
 
+.calendar-raids {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
 .type-marker {
   display: inline-grid;
   min-width: 1.15rem;
@@ -341,6 +350,70 @@ body {
 .day-detail-header h2 {
   margin: 0;
   font-size: 1.1rem;
+}
+
+.raid-block {
+  margin-top: 0.75rem;
+  border-bottom: 1px solid #e2e6ee;
+  padding-bottom: 0.75rem;
+}
+
+.raid-block h3,
+.raid-kind h4,
+.raid-tier h5 {
+  margin: 0;
+}
+
+.raid-block h3 {
+  font-size: 1.05rem;
+}
+
+.raid-kind {
+  margin-top: 0.55rem;
+}
+
+.raid-kind h4 {
+  color: #536078;
+  font-size: 0.9rem;
+}
+
+.raid-tier {
+  margin-top: 0.35rem;
+}
+
+.raid-tier h5 {
+  font-size: 0.82rem;
+}
+
+.raid-end-date {
+  color: #536078;
+  font-weight: 500;
+}
+
+.raid-bosses {
+  margin: 0.15rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.raid-bosses a,
+.raid-page-link,
+.raid-other-sources a {
+  color: #244c9b;
+}
+
+.raid-page-link {
+  display: inline-block;
+  margin-top: 0.55rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.raid-other-sources {
+  margin: 0.35rem 0 0;
+  color: #536078;
+  font-size: 0.82rem;
 }
 
 .day-detail-close {

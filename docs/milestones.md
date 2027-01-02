@@ -136,6 +136,7 @@
   2. There is one raid page link at the bottom, and rotation names still open their event pages.
   3. The list reads well at phone width.
 - Commit point: tag `m9-done`
+- M9 deviations/completion: the page groups raid-boss entries into one Normal/Shadow tier list, puts unknown tiers under "Tier not listed", deduplicates boss names, shows mixed end dates per boss, and keeps Raid Hours and Raid Days separate. The grid shows one Raids entry with a compact 5-star/Mega summary. Raid grouping lives in a tested `web/src/raids.ts` module, and stored data remains unchanged. Automated tests and manual approval passed.
 
 ## M10: Raid sub-filters
 
@@ -192,7 +193,7 @@
 | M6 Hosted refresh                     | Complete | m6-done  | Hosted probe passed; workflow, phone instructions, and deployment dispatch added        |
 | M7 Second source and merging          | Complete | m7-done  | Two isolated sources, RSS parsing, merge/deduplication, source links, failure isolation |
 | M8 Categories and raid de-duplication | Complete | m8-done  | Category mapping, raid metadata and folding, FR-11 filter groups                        |
-| M9 Raid lists by tier                 | Planned  | m9-done  |                                                                                         |
+| M9 Raid lists by tier                 | Complete | m9-done  | Normal/Shadow tier grouping, compact raid grid entry, raid-page and rotation links      |
 | M10 Raid sub-filters                  | Planned  | m10-done |                                                                                         |
 | M11 Saved events                      | Planned  | m11-done |                                                                                         |
 | M12 New event highlights              | Planned  | m12-done |                                                                                         |

@@ -44,7 +44,7 @@ flowchart LR
 - **Refresh script:** runs sources, writes `events.json` and `status.json`. If a source fails, its previous items are kept and the failure is recorded (NFR-3, NFR-10).
 - **Local server:** serves the page and data and exposes a Refresh endpoint (FR-7).
 - **Calendar page:** month grid, type filters, source links, and the day panel.
-- **Calendar UI:** `web/src/calendar.ts` converts fixed items to US Eastern dates, keeps local items as written, expands items into per-day entries, and limits each cell preview to three items. `web/src/main.ts` renders the fixed six-week CSS-grid month view and opens the selected day's detail from the day control or "+N more"; `web/src/day-detail.ts` renders the responsive panel and source links.
+- **Calendar UI:** `web/src/calendar.ts` converts fixed items to US Eastern dates, keeps local items as written, expands items into per-day entries, and limits each cell preview to three items. `web/src/main.ts` renders the fixed six-week CSS-grid month view and opens the selected day's detail from the day control or "+N more"; `web/src/day-detail.ts` renders the responsive panel and source links. `web/src/raids.ts` groups raid-boss entries by Normal/Shadow and tier for the panel and grid summary.
 - **M3/M8 filters module:** `web/src/filters.ts` derives FR-11 filter groups from item type and duration, manages enabled groups, and filters items independently of the UI. `web/src/main.ts` derives controls from groups present in the loaded data and reapplies the enabled groups to the whole month grid.
 
 ## Data model (normalized item)
@@ -64,7 +64,7 @@ flowchart LR
 - **Source categories (M8):** Leek Duck's `data-event-type` values are hyphenated (`raid-battles`). Unmapped values become `other` and are logged by the refresh.
 - **Raid de-duplication (M8):** in `src/merge.ts`, a boss from the raid-boss page is folded into a raid rotation event when the boss name appears in the event title, shadow and Mega status match, and dates overlap. The result keeps the event's id, title, and dates, gains the tier and boss names, and links both pages. Unmatched bosses stay as their own items.
 - **Filter groups (M8, M10):** the page derives the filter group from `type` and duration (FR-11), so stored data does not depend on UI grouping.
-- **Raid list (M9):** the page builds one list per day from raid rotation and boss items. Stored items stay separate, so filtering, saving, and "New" work per entry.
+- **Raid list (M9):** the page builds one compact raid block per day from raid rotation and boss items, grouped by Normal/Shadow and tier, with unknown tiers shown as "Tier not listed". Raid Hours and Raid Days remain separate timed entries. The grid shows one Raids entry with a 5-star/Mega summary. Stored items stay separate, so filtering, saving, and "New" work per entry.
 - **Saved items (M11):** ids are kept in `localStorage`; nothing leaves the browser. Boss-page ids include the start date so a returning boss is not already saved.
 - **New items (M12):** the refresh copies `firstSeen` from the previous `events.json` by `id`.
 
