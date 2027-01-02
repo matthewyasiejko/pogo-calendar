@@ -17,6 +17,13 @@
 - FR-8: The system pulls from additional sources (such as Pokémon GO news sites) and merges them into one consolidated list. Pokémon GO Hub is the second source.
 - FR-9: Duplicate items describing the same event across sources are combined into one entry, keeping links to every source. M7 uses normalized-title equality, overlapping dates, and matching `timeKind`.
 
+- FR-10: Every raid boss, raid rotation, Raid Hour, and Raid Day appears under the Raids filter and under no other filter. A boss in a current rotation is listed once, not as both a boss and a rotation event.
+- FR-11: Items are grouped into Events, Community Days, Spotlight Hours, Raids, Max Battles, GO Battle League, Long-running, and Other. Long-running means a non-raid item lasting more than 7 days (168 hours). Raids are never Long-running.
+- FR-12: Raids have sub-filters: tier (1-star, 3-star, 5-star, Mega), Normal or Shadow, and kind (bosses and rotations, Raid Hours, Raid Days).
+- FR-13: The user can save (favorite) an item, see a marker on saved items, and filter to saved items only. Saved items are stored in the browser, per device.
+- FR-14: Items first added to the calendar in the last 3 days are marked as new.
+- FR-15: A day's raid bosses are shown as one compact list grouped by Normal or Shadow and by tier, with one link to the Leek Duck raid-boss page at the bottom. Raid Hours and Raid Days stay separate because they have their own times.
+
 ### Could
 
 - None identified yet.

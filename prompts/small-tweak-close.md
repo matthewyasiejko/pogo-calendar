@@ -1,0 +1,1 @@
+I approve this change. Run the tests and type check. Update any doc the change makes wrong (requirements, architecture, decisions if I made a choice, and AGENTS.md "Current state"), and skip docs it doesn't touch. Commit with a clear message, push to main, wait for the deploy, and tell me what to open to confirm it.

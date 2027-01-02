@@ -36,3 +36,11 @@ One line per decision, with the reason and date.
 - 2026-12-28: M6 uses daily data commits as the simplest 60-day repository-activity safeguard for the public repo. Reason: GitHub documents that scheduled workflows may be disabled after 60 days without repository activity, and the commit keeps the repo active; GitHub does not explicitly guarantee the activity classification of `GITHUB_TOKEN` commits.
 - 2026-12-28: M7 adds Pokémon GO Hub as the second source through its RSS feed. Reason: the feed provides timely event posts and a stable machine-readable format, while normal crawling is permitted by robots.txt except `/wp-admin/`; no dedicated terms page was found.
 - 2026-12-28: M7 merges only items with equal normalized titles, overlapping date ranges, and matching `timeKind`. Reason: this conservatively identifies the same event without merging near-duplicates or unrelated events on the same date.
+- 2027-01-01: Long-running means a non-raid item lasting more than 168 hours. Reason: weekly GO Battle League and rotation items stay short; passes, seasons, and long research separate out.
+- 2027-01-01: One entry per raid rotation, absorbing matching boss-page entries; unmatched bosses stay separate. Reason: removes duplicates without crowding the three-item day previews.
+- 2027-01-01: Raid Hours and Raid Days sit under Raids; Max Battles are a separate group. Reason: Max Battles are not raids.
+- 2027-01-01: Saved items stay in browser storage with no cross-device sync. Reason: no accounts or server.
+- 2027-01-01: "New" means first seen in the last 3 days; existing items are not marked when the feature ships.
+- 2027-01-01: A day's raid bosses show as one list by tier with a single raid page link; rotation names keep their event links. Reason: less repetition, and future rotations are not on the raid page.
+- 2027-01-01: GO Battle League has its own filter group. Reason: its weekly rotations are not long-running.
+- 2027-01-01: Hub items are kept until they end. Reason: its RSS feed only holds recent posts, so events vanished when they scrolled off.

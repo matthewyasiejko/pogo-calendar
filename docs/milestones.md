@@ -114,6 +114,70 @@
 - Commit point: tag `m7-done`
 - M7 deviations/completion: Pokémon GO Hub was selected as the second source. Its RSS feed is parsed by an isolated source module with a saved fixture; robots.txt allows normal crawling except `/wp-admin/`, and no dedicated terms page was found. Refresh now fetches both sources independently, keeps previous items for a failed source, and merges/deduplicates items. Matching uses normalized titles and overlapping date ranges, with the same `timeKind`; near-duplicates and non-overlapping dates remain separate. Automated tests and real refresh passed. The real refresh returned 68 Leek Duck items and 4 Hub items, with no overlapping event available for the live duplicate check.
 
+## M8: Correct categories and one entry per raid
+
+- Goal: raids are all in one place, listed once, and "Other" is nearly empty.
+- Covers: FR-10, FR-11
+- Includes: fix the category mapping; raid tier and shadow data; fold boss-page entries into rotation events; new filter groups including Long-running; short items listed before long-running ones on each day.
+- Manual check:
+  1. Refresh. Only Raids shows any raid, Raid Hour, or Raid Day.
+  2. A current 5-star, Mega, or Shadow boss appears once, with both source links.
+  3. Turning off Long-running removes passes and seasons but keeps Shadow Raid rotations.
+- Commit point: tag `m8-done`
+
+## M9: Raid lists by tier
+
+- Goal: read all of a day's raid bosses at a glance.
+- Covers: FR-15
+- Includes: one raid block in the day panel, grouped by Normal or Shadow and by tier, with one raid page link at the bottom; one Raids entry per grid day.
+- Manual check:
+  1. Open today. Each boss appears once, under the right tier and under Normal or Shadow.
+  2. There is one raid page link at the bottom, and rotation names still open their event pages.
+  3. The list reads well at phone width.
+- Commit point: tag `m9-done`
+
+## M10: Raid sub-filters
+
+- Goal: show only the raid tiers and kinds you care about.
+- Covers: FR-12
+- Includes: tier, Normal/Shadow, and kind controls under Raids; filter choices remembered on the device.
+- Manual check:
+  1. Show only Shadow. Only shadow raid items remain among raids.
+  2. Turn off 1-star and 3-star. Those bosses disappear.
+  3. Reload. The choices are still set, and Reset restores everything.
+- Commit point: tag `m10-done`
+
+## M11: Saved events
+
+- Goal: mark the items you care about and view just those.
+- Covers: FR-13
+- Includes: a save button in the day panel, a marker in the grid, and a "Saved only" filter.
+- Manual check:
+  1. Save an item, reload, and it is still marked.
+  2. "Saved only" shows just saved items.
+  3. It works on the hosted page on your phone.
+- Commit point: tag `m11-done`
+
+## M12: Highlight new events
+
+- Goal: see at a glance what was added recently.
+- Covers: FR-14
+- Includes: `firstSeen` recorded by the refresh; a "New" marker for 3 days.
+- Manual check:
+  1. Nothing is marked new right after the first refresh with this code.
+  2. Delete one item from `data/events.json` and refresh. It returns marked "New" (undo the data change afterwards with `git restore data`).
+- Commit point: tag `m12-done`
+
+## M13: Fix the Pokémon GO Hub source
+
+- Goal: Hub events stop silently disappearing, without adding duplicates.
+- Covers: FR-8, FR-9, NFR-3, NFR-9
+- Includes: read multi-day date ranges; keep unexpired Hub items after they leave the feed; skip roundup posts; match reworded titles; warn when a source returns nothing.
+- Manual check:
+  1. Refresh. Hub reports its events, and an event on both sites appears once with two links.
+  2. Refresh again with an older item missing from the feed. It is still there.
+- Commit point: tag `m13-done`
+
 ## Status
 
 | Milestone                          | Status   | Tag     | Notes                                                                                   |
@@ -126,3 +190,9 @@
 | M5 Refresh and reliability (local) | Complete | m5-done | Local server, daily refresh, failure handling, and status                               |
 | M6 Hosted refresh                  | Complete | m6-done | Hosted probe passed; workflow, phone instructions, and deployment dispatch added        |
 | M7 Second source and merging       | Complete | m7-done | Two isolated sources, RSS parsing, merge/deduplication, source links, failure isolation |
+| M8 Categories and raid de-duplication | Planned | m8-done | |
+| M9 Raid lists by tier | Planned | m9-done | |
+| M10 Raid sub-filters | Planned | m10-done | |
+| M11 Saved events | Planned | m11-done | |
+| M12 New event highlights | Planned | m12-done | |
+| M13 Pokémon GO Hub fix | Planned | m13-done | |

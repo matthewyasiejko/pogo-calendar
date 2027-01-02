@@ -50,7 +50,9 @@ flowchart LR
 ## Data model (normalized item)
 
 - `id`: stable ID (source + source's own identifier or URL)
-- `title`, `type` (event, raid boss, community day, raid hour, spotlight hour, other)
+- `title`, `type` (event, raid boss, raid hour, raid day, community day, spotlight hour, max battle, battle league, go pass, season, research, other)
+- `raid` (raid items only, M8): `{ tiers: (1 | 3 | 5 | "mega")[], shadow: boolean, bosses: string[] }`; `tiers` is empty when unknown
+- `firstSeen` (M12): when the refresh job first wrote this `id`; absent for items that predate M12
 - `timeKind`: `fixed` (a real moment, shown in US Eastern) or `local` (same clock time everywhere, shown as written)
 - `start`, `end`: date and time, interpreted per `timeKind`
 - `sources`: list of `{ name, url }`, with one entry now and several after merging (FR-5, FR-9)
@@ -58,6 +60,13 @@ flowchart LR
 `status.json`: last run time, and per source: success or failure, item count, last successful refresh time, and error message. A failed source keeps its last successful items and timestamp.
 
 ## Key behaviors
+
+- **Source categories (M8):** Leek Duck's `data-event-type` values are hyphenated (`raid-battles`). Unmapped values become `other` and are logged by the refresh.
+- **Raid de-duplication (M8):** in `src/merge.ts`, a boss from the raid-boss page is folded into a raid rotation event when the boss name appears in the event title, shadow and Mega status match, and dates overlap. The result keeps the event's id, title, and dates, gains the tier and boss names, and links both pages. Unmatched bosses stay as their own items.
+- **Filter groups (M8, M10):** the page derives the filter group from `type` and duration (FR-11), so stored data does not depend on UI grouping.
+- **Raid list (M9):** the page builds one list per day from raid rotation and boss items. Stored items stay separate, so filtering, saving, and "New" work per entry.
+- **Saved items (M11):** ids are kept in `localStorage`; nothing leaves the browser. Boss-page ids include the start date so a returning boss is not already saved.
+- **New items (M12):** the refresh copies `firstSeen` from the previous `events.json` by `id`.
 
 - **Multi-day events:** the page expands each item into every day it covers, including days in the next month (FR-3). Past days stay visible.
 - **Range:** the file holds items covering the current and next month.
