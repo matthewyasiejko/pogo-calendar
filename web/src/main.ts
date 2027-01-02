@@ -10,11 +10,18 @@ import {
 import { createDayDetail } from "./day-detail";
 import {
   allGroupsEnabled,
+  allRaidSubFiltersEnabled,
   availableGroups,
   filterGroup,
   filterItems,
+  loadFilterState,
+  saveFilterState,
   toggleGroup,
   type FilterGroup,
+  type RaidKindFilter,
+  type RaidShadowFilter,
+  type RaidSubFilters,
+  type RaidTierFilter,
 } from "./filters";
 import { raidBossItems, raidGridSummary } from "./raids";
 
@@ -41,6 +48,14 @@ let selectedDay: string | null = null;
 let closeOpenDay: (() => void) | null = null;
 let refreshInProgress = false;
 let refreshNotice = "";
+
+const filterStorage: Pick<Storage, "getItem" | "setItem"> | null = (() => {
+  try {
+    return localStorage;
+  } catch {
+    return null;
+  }
+})();
 
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") closeOpenDay?.();
@@ -76,9 +91,14 @@ function renderMonth(
   month: Temporal.PlainYearMonth,
   today: Temporal.PlainDate,
   activeGroups: Set<FilterGroup>,
+  raidFilters: RaidSubFilters,
   status: DisplayStatus | null,
   statusError: string | null,
 ): void {
+  saveFilterState(filterStorage, {
+    groups: [...activeGroups],
+    raids: raidFilters,
+  });
   closeOpenDay = null;
   appRoot.replaceChildren();
 
@@ -106,7 +126,15 @@ function renderMonth(
       target.year === month.year && target.month === month.month,
     );
     button.addEventListener("click", () =>
-      renderMonth(items, target, today, activeGroups, status, statusError),
+      renderMonth(
+        items,
+        target,
+        today,
+        activeGroups,
+        raidFilters,
+        status,
+        statusError,
+      ),
     );
     controls.append(button);
   }
@@ -206,26 +234,121 @@ function renderMonth(
     labelText.textContent = group;
     checkbox.addEventListener("change", () => {
       const next = toggleGroup(activeGroups, group, checkbox.checked);
-      renderMonth(items, month, today, next, status, statusError);
+      renderMonth(items, month, today, next, raidFilters, status, statusError);
     });
     label.append(checkbox, labelText);
     filterControls.append(label);
   }
 
+  const raidSubfilters = createElement("details", "raid-subfilters");
+  const raidSubfiltersSummary = createElement("summary");
+  raidSubfiltersSummary.textContent = "Raid sub-filters";
+  const raidSubfilterFieldset = createElement("fieldset");
+  raidSubfilterFieldset.disabled = !activeGroups.has("Raids");
+
+  const addRaidSubfilterGroup = <T extends string>(
+    legendText: string,
+    options: Array<[T, string]>,
+    selected: T[],
+    update: (next: T[]) => void,
+  ): void => {
+    const group = createElement("fieldset", "raid-subfilter-group");
+    const legend = createElement("legend");
+    legend.textContent = legendText;
+    group.append(legend);
+    for (const [value, labelText] of options) {
+      const label = createElement("label", "filter-control");
+      const checkbox = createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.checked = selected.includes(value);
+      const text = createElement("span");
+      text.textContent = labelText;
+      checkbox.addEventListener("change", () => {
+        const next = checkbox.checked
+          ? [...selected, value]
+          : selected.filter((entry) => entry !== value);
+        update(next);
+      });
+      label.append(checkbox, text);
+      group.append(label);
+    }
+    raidSubfilterFieldset.append(group);
+  };
+
+  addRaidSubfilterGroup<RaidTierFilter>(
+    "Tier",
+    [
+      ["1", "1-star"],
+      ["3", "3-star"],
+      ["5", "5-star"],
+      ["mega", "Mega"],
+    ],
+    raidFilters.tiers,
+    (tiers) =>
+      renderMonth(
+        items,
+        month,
+        today,
+        activeGroups,
+        { ...raidFilters, tiers },
+        status,
+        statusError,
+      ),
+  );
+  addRaidSubfilterGroup<RaidShadowFilter>(
+    "Kind",
+    [
+      ["normal", "Normal"],
+      ["shadow", "Shadow"],
+    ],
+    raidFilters.shadows,
+    (shadows) =>
+      renderMonth(
+        items,
+        month,
+        today,
+        activeGroups,
+        { ...raidFilters, shadows },
+        status,
+        statusError,
+      ),
+  );
+  addRaidSubfilterGroup<RaidKindFilter>(
+    "Raid kind",
+    [
+      ["bosses", "Bosses & rotations"],
+      ["hours", "Raid Hours"],
+      ["days", "Raid Days"],
+    ],
+    raidFilters.kinds,
+    (kinds) =>
+      renderMonth(
+        items,
+        month,
+        today,
+        activeGroups,
+        { ...raidFilters, kinds },
+        status,
+        statusError,
+      ),
+  );
+  raidSubfilters.append(raidSubfiltersSummary, raidSubfilterFieldset);
+
   const reset = createElement("button", "filter-reset");
   reset.type = "button";
   reset.textContent = "Reset";
-  reset.addEventListener("click", () =>
+  reset.addEventListener("click", () => {
     renderMonth(
       items,
       month,
       today,
       allGroupsEnabled(availableGroups(items)),
+      allRaidSubFiltersEnabled(),
       status,
       statusError,
-    ),
-  );
-  filters.append(filterTitle, filterControls, reset);
+    );
+  });
+  filters.append(filterTitle, filterControls, raidSubfilters, reset);
 
   const grid = createElement("section", "month-grid");
   grid.setAttribute("aria-label", `${monthLabel(month)} calendar`);
@@ -238,7 +361,7 @@ function renderMonth(
   const monthStart = month.toPlainDate({ day: 1 });
   const gridStart = monthStart.subtract({ days: monthStart.dayOfWeek % 7 });
   const expanded = new Map<string, CalendarItem[]>();
-  for (const item of filterItems(items, activeGroups)) {
+  for (const item of filterItems(items, activeGroups, raidFilters)) {
     for (const day of expandItemToDays(item)) {
       const dayItems = expanded.get(day) ?? [];
       dayItems.push(item);
@@ -251,7 +374,15 @@ function renderMonth(
 
   const openDay = (date: string): void => {
     selectedDay = date;
-    renderMonth(items, month, today, activeGroups, status, statusError);
+    renderMonth(
+      items,
+      month,
+      today,
+      activeGroups,
+      raidFilters,
+      status,
+      statusError,
+    );
     appRoot.querySelector<HTMLButtonElement>(".day-detail-close")?.focus();
   };
   for (let index = 0; index < 42; index += 1) {
@@ -378,7 +509,15 @@ function renderMonth(
     const closeDay = (): void => {
       const closingDay = selectedDay;
       selectedDay = null;
-      renderMonth(items, month, today, activeGroups, status, statusError);
+      renderMonth(
+        items,
+        month,
+        today,
+        activeGroups,
+        raidFilters,
+        status,
+        statusError,
+      );
       if (closingDay) {
         appRoot
           .querySelector<HTMLButtonElement>(`button[data-day="${closingDay}"]`)
@@ -420,11 +559,13 @@ async function load(showLoading = true): Promise<void> {
   const items = (await response.json()) as CalendarItem[];
   const { value: status, error: statusError } = await statusRequest;
   const today = easternToday();
+  const filterState = loadFilterState(filterStorage, availableGroups(items));
   renderMonth(
     items,
     today.with({ day: 1 }).toPlainYearMonth(),
     today,
-    allGroupsEnabled(availableGroups(items)),
+    new Set(filterState.groups),
+    filterState.raids,
     status,
     statusError,
   );

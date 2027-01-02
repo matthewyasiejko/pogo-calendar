@@ -148,6 +148,7 @@
   2. Turn off 1-star and 3-star. Those bosses disappear.
   3. Reload. The choices are still set, and Reset restores everything.
 - Commit point: tag `m10-done`
+- M10 deviations/completion: raid tier, Normal/Shadow, and kind controls live under the Raids filter, are collapsible and disabled while Raids is off, combine with the main filter groups, and preserve raid items with unknown tiers. Choices are validated and persisted in browser storage with safe fallback, and Reset restores all defaults. Automated tests, type checking, build, and a 375px browser check passed; manual approval was received.
 
 ## M11: Saved events
 
@@ -194,7 +195,7 @@
 | M7 Second source and merging          | Complete | m7-done  | Two isolated sources, RSS parsing, merge/deduplication, source links, failure isolation |
 | M8 Categories and raid de-duplication | Complete | m8-done  | Category mapping, raid metadata and folding, FR-11 filter groups                        |
 | M9 Raid lists by tier                 | Complete | m9-done  | Normal/Shadow tier grouping, compact raid grid entry, raid-page and rotation links      |
-| M10 Raid sub-filters                  | Planned  | m10-done |                                                                                         |
+| M10 Raid sub-filters                  | Complete | m10-done | Raid tier, Normal/Shadow, kind controls, combined filtering, persistence, reset         |
 | M11 Saved events                      | Planned  | m11-done |                                                                                         |
 | M12 New event highlights              | Planned  | m12-done |                                                                                         |
 | M13 Pokémon GO Hub fix                | Planned  | m13-done |                                                                                         |
